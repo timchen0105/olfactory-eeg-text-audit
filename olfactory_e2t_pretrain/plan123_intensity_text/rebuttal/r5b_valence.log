@@ -1,0 +1,15 @@
+[Rebuttal B2: source covariates incl. valence] sniff alignment gate p = 0.0010
+
+  n = 45 | zs_detrend in-fold | NNULL = 200
+metric                   mean    NULLx     p_x    NULLw     p_w  p_w(Wil)     n>0
+raw                   +0.0786  -0.0013  0.0000  +0.0130  0.0002    0.0006   30/45
+pD_both               +0.0644  -0.0008  0.0005  +0.0137  0.0051    0.0038   32/45
+pH_all                +0.0499  -0.0001  0.0158  +0.0028  0.0261    0.0359   27/45
+pV_val                +0.0520  -0.0010  0.0025  +0.0092  0.0130    0.0142   27/45
+pSV_source            +0.0491  -0.0007  0.0034  +0.0095  0.0166    0.0203   27/45
+pSVC_source_conc      +0.0526  -0.0000  0.0033  +0.0038  0.0064    0.0076   29/45
+pAll_val              +0.0457  -0.0001  0.0166  +0.0021  0.0257    0.0292   31/45
+val_rating            -0.0728  -0.0003  0.2349  +0.0120  0.0787    0.0516   15/45
+
+[saved] rebuttal/r5b_valence.json
+  pV_val = intensity pred vs rating | valence rating; pSV_source = | sniff inh + AUC + valence (source study's set); pSVC = + concentration; pAll_val = composite + sniff + concentration + valence

@@ -1,0 +1,1023 @@
+{
+  "n_subjects": 45,
+  "rank": 7,
+  "tau": 0.07,
+  "epochs": 400,
+  "methods": [
+    "raw",
+    "center",
+    "csls",
+    "sinkhorn",
+    "bal_axis"
+  ],
+  "summary": {
+    "cv": {
+      "ridge|SEEN_train|raw": {
+        "rho": 0.03320832459723852,
+        "null": -0.004199158285681345,
+        "nuniq": 5.533333333333333
+      },
+      "ridge|SEEN_train|center": {
+        "rho": 0.09276737483920977,
+        "null": -0.0034061504984480673,
+        "nuniq": 7.0
+      },
+      "ridge|SEEN_train|csls": {
+        "rho": 0.05474608319431562,
+        "null": -0.004989622224822964,
+        "nuniq": 6.222222222222222
+      },
+      "ridge|SEEN_train|sinkhorn": {
+        "rho": 0.09997017612639901,
+        "null": 0.00101576214132714,
+        "nuniq": 7.0
+      },
+      "ridge|SEEN_train|bal_axis": {
+        "rho": 0.10170185237918626,
+        "null": 0.0033755822183300786,
+        "nuniq": 7.0
+      },
+      "ridge|paraphrase|raw": {
+        "rho": 0.08817945995142167,
+        "null": -0.003573591630859501,
+        "nuniq": 3.3777777777777778
+      },
+      "ridge|paraphrase|center": {
+        "rho": 0.09720491161246374,
+        "null": 0.0013557066518707828,
+        "nuniq": 6.955555555555556
+      },
+      "ridge|paraphrase|csls": {
+        "rho": 0.09114565476022637,
+        "null": -0.0030881368443887577,
+        "nuniq": 4.777777777777778
+      },
+      "ridge|paraphrase|sinkhorn": {
+        "rho": 0.08848790152519069,
+        "null": 0.0031363903201207803,
+        "nuniq": 7.0
+      },
+      "ridge|paraphrase|bal_axis": {
+        "rho": 0.10378675742623263,
+        "null": 0.004165964773950358,
+        "nuniq": 7.0
+      },
+      "ridge|paraphrase_SHUF|raw": {
+        "rho": 0.07179300115693926,
+        "null": -0.003340518559619983,
+        "nuniq": 3.3777777777777778
+      },
+      "ridge|paraphrase_SHUF|center": {
+        "rho": -0.004447909023239048,
+        "null": -0.0043086512916324544,
+        "nuniq": 6.955555555555556
+      },
+      "ridge|paraphrase_SHUF|csls": {
+        "rho": 0.07487611193742594,
+        "null": -0.0024958814935073896,
+        "nuniq": 4.777777777777778
+      },
+      "ridge|paraphrase_SHUF|sinkhorn": {
+        "rho": 0.024253650606478692,
+        "null": -0.006476620643690274,
+        "nuniq": 7.0
+      },
+      "ridge|paraphrase_SHUF|bal_axis": {
+        "rho": 0.0876669146040422,
+        "null": 0.0027344287464928737,
+        "nuniq": 7.0
+      },
+      "ridge|colloquial|raw": {
+        "rho": -0.07460622870677806,
+        "null": 0.0006768259328932968,
+        "nuniq": 2.2888888888888888
+      },
+      "ridge|colloquial|center": {
+        "rho": 0.061569044279317434,
+        "null": 0.0026697099407539024,
+        "nuniq": 6.888888888888889
+      },
+      "ridge|colloquial|csls": {
+        "rho": -0.06178719853569381,
+        "null": -5.3194753863534795e-05,
+        "nuniq": 3.1555555555555554
+      },
+      "ridge|colloquial|sinkhorn": {
+        "rho": 0.0824438734467233,
+        "null": -0.0008234028947990872,
+        "nuniq": 7.0
+      },
+      "ridge|colloquial|bal_axis": {
+        "rho": 0.10931484857422626,
+        "null": 0.0028743077970774444,
+        "nuniq": 7.0
+      },
+      "ridge|colloquial_SHUF|raw": {
+        "rho": 0.07601208211309521,
+        "null": -0.0006149371865603929,
+        "nuniq": 2.2888888888888888
+      },
+      "ridge|colloquial_SHUF|center": {
+        "rho": -0.029903337178495297,
+        "null": 0.0006071328659327889,
+        "nuniq": 6.888888888888889
+      },
+      "ridge|colloquial_SHUF|csls": {
+        "rho": 0.06852875887136156,
+        "null": 0.0006261757251549745,
+        "nuniq": 3.1555555555555554
+      },
+      "ridge|colloquial_SHUF|sinkhorn": {
+        "rho": 0.029558015113113692,
+        "null": 0.0011679975415186397,
+        "nuniq": 7.0
+      },
+      "ridge|colloquial_SHUF|bal_axis": {
+        "rho": -0.0609003511185641,
+        "null": -0.0009679686437873709,
+        "nuniq": 7.0
+      },
+      "contrast|SEEN_train|raw": {
+        "rho": 0.07325615555820669,
+        "null": -0.0015010878330661004,
+        "nuniq": 7.0
+      },
+      "contrast|SEEN_train|center": {
+        "rho": 0.06362665790631516,
+        "null": -0.004116337870460709,
+        "nuniq": 7.0
+      },
+      "contrast|SEEN_train|csls": {
+        "rho": 0.06497594876784829,
+        "null": -0.0031374826602728273,
+        "nuniq": 7.0
+      },
+      "contrast|SEEN_train|sinkhorn": {
+        "rho": 0.06925150984794197,
+        "null": -0.005149961859734855,
+        "nuniq": 7.0
+      },
+      "contrast|SEEN_train|bal_axis": {
+        "rho": 0.08901414881145796,
+        "null": 0.002482471079795898,
+        "nuniq": 7.0
+      },
+      "contrast|paraphrase|raw": {
+        "rho": 0.04056036479943683,
+        "null": 0.0034909426882316795,
+        "nuniq": 7.0
+      },
+      "contrast|paraphrase|center": {
+        "rho": 0.019269597305225795,
+        "null": -0.004843542757526079,
+        "nuniq": 6.977777777777778
+      },
+      "contrast|paraphrase|csls": {
+        "rho": 0.03469625035138783,
+        "null": 0.0022125887073681603,
+        "nuniq": 6.977777777777778
+      },
+      "contrast|paraphrase|sinkhorn": {
+        "rho": 0.06670151567175532,
+        "null": 0.002331151921580647,
+        "nuniq": 7.0
+      },
+      "contrast|paraphrase|bal_axis": {
+        "rho": 0.07717308586585075,
+        "null": 0.000867023314450644,
+        "nuniq": 7.0
+      },
+      "contrast|paraphrase_SHUF|raw": {
+        "rho": 0.01440792227435958,
+        "null": 0.00028317980100527946,
+        "nuniq": 7.0
+      },
+      "contrast|paraphrase_SHUF|center": {
+        "rho": 0.020169902288365436,
+        "null": -0.002949845287672517,
+        "nuniq": 6.977777777777778
+      },
+      "contrast|paraphrase_SHUF|csls": {
+        "rho": 0.018166777556260963,
+        "null": -0.0017260397016814156,
+        "nuniq": 6.977777777777778
+      },
+      "contrast|paraphrase_SHUF|sinkhorn": {
+        "rho": 0.025617248946677343,
+        "null": 0.00034883538936229656,
+        "nuniq": 7.0
+      },
+      "contrast|paraphrase_SHUF|bal_axis": {
+        "rho": 0.03526960638202334,
+        "null": 0.0009644707294265598,
+        "nuniq": 7.0
+      },
+      "contrast|colloquial|raw": {
+        "rho": 0.03427580181429774,
+        "null": -0.0024152629587489475,
+        "nuniq": 6.955555555555556
+      },
+      "contrast|colloquial|center": {
+        "rho": 0.04885346019602842,
+        "null": 0.0010335514193080145,
+        "nuniq": 6.977777777777778
+      },
+      "contrast|colloquial|csls": {
+        "rho": 0.038760866989581304,
+        "null": 0.0007045648963517661,
+        "nuniq": 7.0
+      },
+      "contrast|colloquial|sinkhorn": {
+        "rho": 0.03143401132584632,
+        "null": -0.0037413490841542254,
+        "nuniq": 7.0
+      },
+      "contrast|colloquial|bal_axis": {
+        "rho": 0.08062310789552915,
+        "null": 0.0020446577612374356,
+        "nuniq": 7.0
+      },
+      "contrast|colloquial_SHUF|raw": {
+        "rho": 0.035963912747544784,
+        "null": 0.0015571967488195132,
+        "nuniq": 6.955555555555556
+      },
+      "contrast|colloquial_SHUF|center": {
+        "rho": 0.02266461007177333,
+        "null": 0.004184504692184144,
+        "nuniq": 6.977777777777778
+      },
+      "contrast|colloquial_SHUF|csls": {
+        "rho": 0.03242805753000634,
+        "null": 0.00660467854110013,
+        "nuniq": 7.0
+      },
+      "contrast|colloquial_SHUF|sinkhorn": {
+        "rho": 0.025102573392554305,
+        "null": 0.0010195478529550206,
+        "nuniq": 7.0
+      },
+      "contrast|colloquial_SHUF|bal_axis": {
+        "rho": 0.0034662923222395503,
+        "null": -0.0008957412494441683,
+        "nuniq": 7.0
+      }
+    },
+    "detrend": {
+      "ridge|SEEN_train|raw": {
+        "rho": 0.03397328834826618,
+        "null": 0.0038863048463393256,
+        "nuniq": 5.2444444444444445
+      },
+      "ridge|SEEN_train|center": {
+        "rho": 0.0617861825145736,
+        "null": 0.0033529435824961305,
+        "nuniq": 7.0
+      },
+      "ridge|SEEN_train|csls": {
+        "rho": 0.04509697606083242,
+        "null": 0.007169729464021927,
+        "nuniq": 6.355555555555555
+      },
+      "ridge|SEEN_train|sinkhorn": {
+        "rho": 0.06805308473228401,
+        "null": 0.0031939589055377266,
+        "nuniq": 7.0
+      },
+      "ridge|SEEN_train|bal_axis": {
+        "rho": 0.0809690695038513,
+        "null": 0.0024111371947016175,
+        "nuniq": 7.0
+      },
+      "ridge|paraphrase|raw": {
+        "rho": 0.054714805974603424,
+        "null": 0.0032227593694217497,
+        "nuniq": 3.3777777777777778
+      },
+      "ridge|paraphrase|center": {
+        "rho": 0.057635404635042964,
+        "null": 0.0005734260986509493,
+        "nuniq": 7.0
+      },
+      "ridge|paraphrase|csls": {
+        "rho": 0.06036087581955765,
+        "null": 0.001409925903909431,
+        "nuniq": 4.7555555555555555
+      },
+      "ridge|paraphrase|sinkhorn": {
+        "rho": 0.058688519238209176,
+        "null": 0.00396835701390835,
+        "nuniq": 7.0
+      },
+      "ridge|paraphrase|bal_axis": {
+        "rho": 0.07737165561940741,
+        "null": 0.0037012053079850484,
+        "nuniq": 7.0
+      },
+      "ridge|paraphrase_SHUF|raw": {
+        "rho": 0.03699481344946264,
+        "null": 0.0045983980954102,
+        "nuniq": 3.3777777777777778
+      },
+      "ridge|paraphrase_SHUF|center": {
+        "rho": 0.003511202401075656,
+        "null": -0.0009501901857366478,
+        "nuniq": 7.0
+      },
+      "ridge|paraphrase_SHUF|csls": {
+        "rho": 0.02943378686100486,
+        "null": 0.002306838360155236,
+        "nuniq": 4.7555555555555555
+      },
+      "ridge|paraphrase_SHUF|sinkhorn": {
+        "rho": 0.021330250126776494,
+        "null": -7.284095876546387e-05,
+        "nuniq": 7.0
+      },
+      "ridge|paraphrase_SHUF|bal_axis": {
+        "rho": 0.06458547372793523,
+        "null": 0.0023559004751582562,
+        "nuniq": 7.0
+      },
+      "ridge|colloquial|raw": {
+        "rho": -0.02612214209638534,
+        "null": 0.0025866614823849983,
+        "nuniq": 2.2666666666666666
+      },
+      "ridge|colloquial|center": {
+        "rho": 0.03429139149939054,
+        "null": 0.00863297169829689,
+        "nuniq": 6.911111111111111
+      },
+      "ridge|colloquial|csls": {
+        "rho": -0.025324099821175942,
+        "null": -0.000456496645285213,
+        "nuniq": 3.311111111111111
+      },
+      "ridge|colloquial|sinkhorn": {
+        "rho": 0.05041732351193355,
+        "null": 0.011430492951414056,
+        "nuniq": 7.0
+      },
+      "ridge|colloquial|bal_axis": {
+        "rho": 0.09492511007919432,
+        "null": 0.004929787603543691,
+        "nuniq": 7.0
+      },
+      "ridge|colloquial_SHUF|raw": {
+        "rho": 0.030064549172040905,
+        "null": -0.002584202998375255,
+        "nuniq": 2.2666666666666666
+      },
+      "ridge|colloquial_SHUF|center": {
+        "rho": -0.012564658555763152,
+        "null": -0.0064082931642545984,
+        "nuniq": 6.911111111111111
+      },
+      "ridge|colloquial_SHUF|csls": {
+        "rho": 0.025203481922361073,
+        "null": 0.0015557919029352107,
+        "nuniq": 3.311111111111111
+      },
+      "ridge|colloquial_SHUF|sinkhorn": {
+        "rho": 0.04501320852743421,
+        "null": 0.0001642832060010298,
+        "nuniq": 7.0
+      },
+      "ridge|colloquial_SHUF|bal_axis": {
+        "rho": -0.01889962961695509,
+        "null": 0.0009884508983595336,
+        "nuniq": 7.0
+      },
+      "contrast|SEEN_train|raw": {
+        "rho": 0.04592902360703498,
+        "null": 0.0049390604270318425,
+        "nuniq": 7.0
+      },
+      "contrast|SEEN_train|center": {
+        "rho": 0.04957074278318467,
+        "null": 0.004390487797771844,
+        "nuniq": 7.0
+      },
+      "contrast|SEEN_train|csls": {
+        "rho": 0.059201766753807575,
+        "null": 0.004189143188731616,
+        "nuniq": 7.0
+      },
+      "contrast|SEEN_train|sinkhorn": {
+        "rho": 0.04702410624688963,
+        "null": 0.001458421939874304,
+        "nuniq": 7.0
+      },
+      "contrast|SEEN_train|bal_axis": {
+        "rho": 0.0654489441185528,
+        "null": 0.0010913105782499152,
+        "nuniq": 7.0
+      },
+      "contrast|paraphrase|raw": {
+        "rho": 0.0247384852271951,
+        "null": -0.0013165858497600764,
+        "nuniq": 6.933333333333334
+      },
+      "contrast|paraphrase|center": {
+        "rho": 0.025438587209647565,
+        "null": 0.0054144266576389675,
+        "nuniq": 7.0
+      },
+      "contrast|paraphrase|csls": {
+        "rho": 0.031588581062728056,
+        "null": -0.0002568678375059866,
+        "nuniq": 6.977777777777778
+      },
+      "contrast|paraphrase|sinkhorn": {
+        "rho": 0.04426161286597822,
+        "null": -0.0022026530923553132,
+        "nuniq": 7.0
+      },
+      "contrast|paraphrase|bal_axis": {
+        "rho": 0.054117058720235596,
+        "null": 6.151449091639073e-05,
+        "nuniq": 7.0
+      },
+      "contrast|paraphrase_SHUF|raw": {
+        "rho": 0.005852776143415216,
+        "null": 0.0024739024562851143,
+        "nuniq": 6.933333333333334
+      },
+      "contrast|paraphrase_SHUF|center": {
+        "rho": 0.010801520870663568,
+        "null": 0.00012262906505624595,
+        "nuniq": 7.0
+      },
+      "contrast|paraphrase_SHUF|csls": {
+        "rho": 0.019330656669577215,
+        "null": -0.0003117977969691981,
+        "nuniq": 6.977777777777778
+      },
+      "contrast|paraphrase_SHUF|sinkhorn": {
+        "rho": 0.027584234117476982,
+        "null": 0.0034073669248659067,
+        "nuniq": 7.0
+      },
+      "contrast|paraphrase_SHUF|bal_axis": {
+        "rho": 0.020262402536236793,
+        "null": -0.002743365554747349,
+        "nuniq": 7.0
+      },
+      "contrast|colloquial|raw": {
+        "rho": 0.03477160926528339,
+        "null": 0.0026198865826140894,
+        "nuniq": 6.977777777777778
+      },
+      "contrast|colloquial|center": {
+        "rho": 0.04090244963926194,
+        "null": 0.0019151303926838777,
+        "nuniq": 6.955555555555556
+      },
+      "contrast|colloquial|csls": {
+        "rho": 0.04110430652440601,
+        "null": 0.0006011232074820083,
+        "nuniq": 6.955555555555556
+      },
+      "contrast|colloquial|sinkhorn": {
+        "rho": 0.05419320732038487,
+        "null": 0.0030669594979778137,
+        "nuniq": 7.0
+      },
+      "contrast|colloquial|bal_axis": {
+        "rho": 0.07570796486806479,
+        "null": 0.00397239415794161,
+        "nuniq": 7.0
+      },
+      "contrast|colloquial_SHUF|raw": {
+        "rho": 0.02419339831246782,
+        "null": 0.0042269942241956295,
+        "nuniq": 6.977777777777778
+      },
+      "contrast|colloquial_SHUF|center": {
+        "rho": 0.01730702678289245,
+        "null": -0.0032087501686350367,
+        "nuniq": 6.955555555555556
+      },
+      "contrast|colloquial_SHUF|csls": {
+        "rho": 0.015611536166495249,
+        "null": 0.002171876331132818,
+        "nuniq": 6.955555555555556
+      },
+      "contrast|colloquial_SHUF|sinkhorn": {
+        "rho": 0.0054416268905645515,
+        "null": -0.0011021893453237771,
+        "nuniq": 7.0
+      },
+      "contrast|colloquial_SHUF|bal_axis": {
+        "rho": 0.016670857551430395,
+        "null": 0.005232970676506799,
+        "nuniq": 7.0
+      }
+    },
+    "zs": {
+      "ridge|SEEN_train|raw": {
+        "rho": 0.06022521746165764,
+        "null": -0.00445536866505357,
+        "nuniq": 5.355555555555555
+      },
+      "ridge|SEEN_train|center": {
+        "rho": 0.07104091389490376,
+        "null": -0.0014395209577668729,
+        "nuniq": 6.977777777777778
+      },
+      "ridge|SEEN_train|csls": {
+        "rho": 0.08305941502275424,
+        "null": -0.003246462497583695,
+        "nuniq": 6.177777777777778
+      },
+      "ridge|SEEN_train|sinkhorn": {
+        "rho": 0.09011885368190135,
+        "null": -0.00017531695082650693,
+        "nuniq": 7.0
+      },
+      "ridge|SEEN_train|bal_axis": {
+        "rho": 0.09235779797826207,
+        "null": 0.0060141137354387565,
+        "nuniq": 7.0
+      },
+      "ridge|paraphrase|raw": {
+        "rho": 0.08497557162016443,
+        "null": 0.005086791233211421,
+        "nuniq": 3.511111111111111
+      },
+      "ridge|paraphrase|center": {
+        "rho": 0.09062641119791304,
+        "null": 0.0009643574753105227,
+        "nuniq": 6.866666666666666
+      },
+      "ridge|paraphrase|csls": {
+        "rho": 0.08587865074807702,
+        "null": 0.004905478472074421,
+        "nuniq": 4.688888888888889
+      },
+      "ridge|paraphrase|sinkhorn": {
+        "rho": 0.08393695548367835,
+        "null": 0.006899614804132741,
+        "nuniq": 7.0
+      },
+      "ridge|paraphrase|bal_axis": {
+        "rho": 0.10167187422576755,
+        "null": 0.0048229118945195435,
+        "nuniq": 7.0
+      },
+      "ridge|paraphrase_SHUF|raw": {
+        "rho": 0.060744461624121664,
+        "null": 0.006443409084060214,
+        "nuniq": 3.511111111111111
+      },
+      "ridge|paraphrase_SHUF|center": {
+        "rho": -0.0015672394665014635,
+        "null": -0.00806003972464139,
+        "nuniq": 6.866666666666666
+      },
+      "ridge|paraphrase_SHUF|csls": {
+        "rho": 0.05022245189798282,
+        "null": 0.00058185241363413,
+        "nuniq": 4.688888888888889
+      },
+      "ridge|paraphrase_SHUF|sinkhorn": {
+        "rho": 0.010179717929293295,
+        "null": -0.0034332356154193363,
+        "nuniq": 7.0
+      },
+      "ridge|paraphrase_SHUF|bal_axis": {
+        "rho": 0.08051669608001388,
+        "null": 0.004405480259453379,
+        "nuniq": 7.0
+      },
+      "ridge|colloquial|raw": {
+        "rho": -0.09108428685689468,
+        "null": 0.001169508324825035,
+        "nuniq": 2.2888888888888888
+      },
+      "ridge|colloquial|center": {
+        "rho": 0.10790702117106474,
+        "null": 0.004264038301255118,
+        "nuniq": 6.8
+      },
+      "ridge|colloquial|csls": {
+        "rho": -0.09195665763568592,
+        "null": -0.00011544136008883815,
+        "nuniq": 3.066666666666667
+      },
+      "ridge|colloquial|sinkhorn": {
+        "rho": 0.10289608385874105,
+        "null": 0.0021104105818453337,
+        "nuniq": 7.0
+      },
+      "ridge|colloquial|bal_axis": {
+        "rho": 0.11411058221512173,
+        "null": 0.0053870810765538815,
+        "nuniq": 7.0
+      },
+      "ridge|colloquial_SHUF|raw": {
+        "rho": 0.09449807446104981,
+        "null": -0.001620348068330069,
+        "nuniq": 2.2888888888888888
+      },
+      "ridge|colloquial_SHUF|center": {
+        "rho": -0.06422780105296953,
+        "null": -0.004852678729604671,
+        "nuniq": 6.8
+      },
+      "ridge|colloquial_SHUF|csls": {
+        "rho": 0.09355168549624927,
+        "null": 0.0018969223944138287,
+        "nuniq": 3.066666666666667
+      },
+      "ridge|colloquial_SHUF|sinkhorn": {
+        "rho": -0.0076348062064969125,
+        "null": 0.0036762138005657784,
+        "nuniq": 7.0
+      },
+      "ridge|colloquial_SHUF|bal_axis": {
+        "rho": -0.09929164615928711,
+        "null": -0.0009646099708902041,
+        "nuniq": 7.0
+      },
+      "contrast|SEEN_train|raw": {
+        "rho": 0.046088024274003096,
+        "null": -0.007582277397194313,
+        "nuniq": 7.0
+      },
+      "contrast|SEEN_train|center": {
+        "rho": 0.041833363942974836,
+        "null": 0.002513952123342749,
+        "nuniq": 7.0
+      },
+      "contrast|SEEN_train|csls": {
+        "rho": 0.04847792870187677,
+        "null": -0.003323902441561908,
+        "nuniq": 7.0
+      },
+      "contrast|SEEN_train|sinkhorn": {
+        "rho": 0.06234526859761688,
+        "null": -0.0013457055084885557,
+        "nuniq": 7.0
+      },
+      "contrast|SEEN_train|bal_axis": {
+        "rho": 0.057776772404692325,
+        "null": -0.004285438103254185,
+        "nuniq": 7.0
+      },
+      "contrast|paraphrase|raw": {
+        "rho": 0.03162584140765356,
+        "null": -0.001098645947912445,
+        "nuniq": 6.911111111111111
+      },
+      "contrast|paraphrase|center": {
+        "rho": 0.021795707581001394,
+        "null": 0.009056228036129267,
+        "nuniq": 6.977777777777778
+      },
+      "contrast|paraphrase|csls": {
+        "rho": 0.04070677647298788,
+        "null": 0.004160432340624962,
+        "nuniq": 6.977777777777778
+      },
+      "contrast|paraphrase|sinkhorn": {
+        "rho": 0.03801875471843885,
+        "null": 0.00018107900097756043,
+        "nuniq": 7.0
+      },
+      "contrast|paraphrase|bal_axis": {
+        "rho": 0.07140957921740912,
+        "null": -0.004072213756294707,
+        "nuniq": 7.0
+      },
+      "contrast|paraphrase_SHUF|raw": {
+        "rho": -0.008318575484012177,
+        "null": -0.013010859229873967,
+        "nuniq": 6.911111111111111
+      },
+      "contrast|paraphrase_SHUF|center": {
+        "rho": 0.003859057105185332,
+        "null": -0.012542656035418822,
+        "nuniq": 6.977777777777778
+      },
+      "contrast|paraphrase_SHUF|csls": {
+        "rho": 0.0012639619657878853,
+        "null": -0.006050466078747369,
+        "nuniq": 6.977777777777778
+      },
+      "contrast|paraphrase_SHUF|sinkhorn": {
+        "rho": -0.004308758575964171,
+        "null": -0.011838735916408273,
+        "nuniq": 7.0
+      },
+      "contrast|paraphrase_SHUF|bal_axis": {
+        "rho": 0.02704484070322724,
+        "null": 0.0009140592378200815,
+        "nuniq": 7.0
+      },
+      "contrast|colloquial|raw": {
+        "rho": 0.0413470244287214,
+        "null": -0.007907214670056437,
+        "nuniq": 6.911111111111111
+      },
+      "contrast|colloquial|center": {
+        "rho": 0.023087286800679698,
+        "null": -0.0061823299875883855,
+        "nuniq": 7.0
+      },
+      "contrast|colloquial|csls": {
+        "rho": 0.042187378127081024,
+        "null": -0.005434420763518779,
+        "nuniq": 7.0
+      },
+      "contrast|colloquial|sinkhorn": {
+        "rho": 0.0363549328053547,
+        "null": -0.0013835469485732246,
+        "nuniq": 7.0
+      },
+      "contrast|colloquial|bal_axis": {
+        "rho": 0.0634427788326735,
+        "null": -0.014574435475937285,
+        "nuniq": 7.0
+      },
+      "contrast|colloquial_SHUF|raw": {
+        "rho": 0.011715606159965973,
+        "null": -0.00863668486832746,
+        "nuniq": 6.911111111111111
+      },
+      "contrast|colloquial_SHUF|center": {
+        "rho": 0.002583598757211907,
+        "null": -0.006679637293630902,
+        "nuniq": 7.0
+      },
+      "contrast|colloquial_SHUF|csls": {
+        "rho": -0.004245187829203992,
+        "null": -0.008995438322138043,
+        "nuniq": 7.0
+      },
+      "contrast|colloquial_SHUF|sinkhorn": {
+        "rho": 0.008580371679285962,
+        "null": -0.004961540096150938,
+        "nuniq": 7.0
+      },
+      "contrast|colloquial_SHUF|bal_axis": {
+        "rho": -0.006031404371613682,
+        "null": -0.0038433215290105635,
+        "nuniq": 7.0
+      }
+    },
+    "zs_detrend": {
+      "ridge|SEEN_train|raw": {
+        "rho": 0.009390497178313638,
+        "null": -0.0020641391908215547,
+        "nuniq": 5.555555555555555
+      },
+      "ridge|SEEN_train|center": {
+        "rho": 0.05896136665164944,
+        "null": 0.0012675218035901221,
+        "nuniq": 7.0
+      },
+      "ridge|SEEN_train|csls": {
+        "rho": 0.023972040808337515,
+        "null": 0.001015884605899747,
+        "nuniq": 6.288888888888889
+      },
+      "ridge|SEEN_train|sinkhorn": {
+        "rho": 0.07184166900460452,
+        "null": 0.002132160726386369,
+        "nuniq": 7.0
+      },
+      "ridge|SEEN_train|bal_axis": {
+        "rho": 0.07534713871018907,
+        "null": -0.00022616849005955425,
+        "nuniq": 7.0
+      },
+      "ridge|paraphrase|raw": {
+        "rho": 0.05342528218937588,
+        "null": 0.0016381214015921844,
+        "nuniq": 3.533333333333333
+      },
+      "ridge|paraphrase|center": {
+        "rho": 0.062263620310550334,
+        "null": 0.0011162021810922796,
+        "nuniq": 6.866666666666666
+      },
+      "ridge|paraphrase|csls": {
+        "rho": 0.05589728158292552,
+        "null": 0.005068036074034165,
+        "nuniq": 4.911111111111111
+      },
+      "ridge|paraphrase|sinkhorn": {
+        "rho": 0.0540099220859849,
+        "null": -1.3346117894770352e-06,
+        "nuniq": 7.0
+      },
+      "ridge|paraphrase|bal_axis": {
+        "rho": 0.07079056693445832,
+        "null": -0.0008745607706835273,
+        "nuniq": 7.0
+      },
+      "ridge|paraphrase_SHUF|raw": {
+        "rho": 0.034089093958618734,
+        "null": 0.0016194070045954369,
+        "nuniq": 3.533333333333333
+      },
+      "ridge|paraphrase_SHUF|center": {
+        "rho": 0.0007346572504503356,
+        "null": 0.0050817449125762386,
+        "nuniq": 6.866666666666666
+      },
+      "ridge|paraphrase_SHUF|csls": {
+        "rho": 0.052084827766335606,
+        "null": 0.0038105770110719523,
+        "nuniq": 4.911111111111111
+      },
+      "ridge|paraphrase_SHUF|sinkhorn": {
+        "rho": -0.011268547704767016,
+        "null": -0.0001989736033707525,
+        "nuniq": 7.0
+      },
+      "ridge|paraphrase_SHUF|bal_axis": {
+        "rho": 0.051926090576287116,
+        "null": -0.003142384145193053,
+        "nuniq": 7.0
+      },
+      "ridge|colloquial|raw": {
+        "rho": -0.030363529434405918,
+        "null": -0.005177868816273729,
+        "nuniq": 2.3333333333333335
+      },
+      "ridge|colloquial|center": {
+        "rho": 0.05695806311943853,
+        "null": 0.005577382684695662,
+        "nuniq": 6.888888888888889
+      },
+      "ridge|colloquial|csls": {
+        "rho": -0.02748930955832916,
+        "null": -0.009676075410744417,
+        "nuniq": 3.3555555555555556
+      },
+      "ridge|colloquial|sinkhorn": {
+        "rho": 0.06134344233042081,
+        "null": 0.0020306940921450893,
+        "nuniq": 7.0
+      },
+      "ridge|colloquial|bal_axis": {
+        "rho": 0.08514823700953925,
+        "null": -0.0006169210714006824,
+        "nuniq": 7.0
+      },
+      "ridge|colloquial_SHUF|raw": {
+        "rho": 0.028641564959053453,
+        "null": 0.004952894898470225,
+        "nuniq": 2.3333333333333335
+      },
+      "ridge|colloquial_SHUF|center": {
+        "rho": -0.03912518650822368,
+        "null": -0.003387031628079641,
+        "nuniq": 6.888888888888889
+      },
+      "ridge|colloquial_SHUF|csls": {
+        "rho": 0.032365980892140676,
+        "null": 0.012412820659656086,
+        "nuniq": 3.3555555555555556
+      },
+      "ridge|colloquial_SHUF|sinkhorn": {
+        "rho": 0.015387787152094622,
+        "null": -0.00019498062855412371,
+        "nuniq": 7.0
+      },
+      "ridge|colloquial_SHUF|bal_axis": {
+        "rho": -0.04561356303837512,
+        "null": -0.0020540134056063835,
+        "nuniq": 7.0
+      },
+      "contrast|SEEN_train|raw": {
+        "rho": 0.0202783953941975,
+        "null": 0.004899305711116234,
+        "nuniq": 7.0
+      },
+      "contrast|SEEN_train|center": {
+        "rho": 0.04114891926344609,
+        "null": 0.00919212607242019,
+        "nuniq": 7.0
+      },
+      "contrast|SEEN_train|csls": {
+        "rho": 0.027624358790640825,
+        "null": 0.002517023086120137,
+        "nuniq": 7.0
+      },
+      "contrast|SEEN_train|sinkhorn": {
+        "rho": 0.03537393941013582,
+        "null": 0.008002304286702252,
+        "nuniq": 7.0
+      },
+      "contrast|SEEN_train|bal_axis": {
+        "rho": 0.043867664073059184,
+        "null": 0.0009257847702656974,
+        "nuniq": 7.0
+      },
+      "contrast|paraphrase|raw": {
+        "rho": 0.031798988677629134,
+        "null": 0.0049017669979441025,
+        "nuniq": 6.977777777777778
+      },
+      "contrast|paraphrase|center": {
+        "rho": 0.04469706864967022,
+        "null": 0.003417523391356129,
+        "nuniq": 6.977777777777778
+      },
+      "contrast|paraphrase|csls": {
+        "rho": 0.033093622544154336,
+        "null": 0.0033519053635222566,
+        "nuniq": 7.0
+      },
+      "contrast|paraphrase|sinkhorn": {
+        "rho": 0.032972458189541434,
+        "null": 0.0006544119881884592,
+        "nuniq": 7.0
+      },
+      "contrast|paraphrase|bal_axis": {
+        "rho": 0.03362157788898585,
+        "null": 0.006467065196514548,
+        "nuniq": 7.0
+      },
+      "contrast|paraphrase_SHUF|raw": {
+        "rho": 0.012228618480083041,
+        "null": -0.0016543202055176861,
+        "nuniq": 6.977777777777778
+      },
+      "contrast|paraphrase_SHUF|center": {
+        "rho": -0.009110639546290107,
+        "null": -0.0018141463458099338,
+        "nuniq": 6.977777777777778
+      },
+      "contrast|paraphrase_SHUF|csls": {
+        "rho": 0.004903259636417931,
+        "null": -0.0019143634923827386,
+        "nuniq": 7.0
+      },
+      "contrast|paraphrase_SHUF|sinkhorn": {
+        "rho": -0.003328304383842034,
+        "null": 0.006845707836339932,
+        "nuniq": 7.0
+      },
+      "contrast|paraphrase_SHUF|bal_axis": {
+        "rho": 0.0015309304028419848,
+        "null": 0.005366598931951889,
+        "nuniq": 7.0
+      },
+      "contrast|colloquial|raw": {
+        "rho": 0.017918721329519886,
+        "null": 0.004066158670176271,
+        "nuniq": 6.933333333333334
+      },
+      "contrast|colloquial|center": {
+        "rho": 0.025788845263663818,
+        "null": 0.0018608151594895204,
+        "nuniq": 6.977777777777778
+      },
+      "contrast|colloquial|csls": {
+        "rho": 0.023874833962724176,
+        "null": 0.006747321839969085,
+        "nuniq": 6.933333333333334
+      },
+      "contrast|colloquial|sinkhorn": {
+        "rho": 0.024434151297270158,
+        "null": -0.0012821885694527305,
+        "nuniq": 7.0
+      },
+      "contrast|colloquial|bal_axis": {
+        "rho": 0.047294743865237965,
+        "null": 0.0022264081118327185,
+        "nuniq": 7.0
+      },
+      "contrast|colloquial_SHUF|raw": {
+        "rho": 0.020282083792284886,
+        "null": -0.003554105564724694,
+        "nuniq": 6.933333333333334
+      },
+      "contrast|colloquial_SHUF|center": {
+        "rho": 0.013493635737608867,
+        "null": -0.0076734594969048095,
+        "nuniq": 6.977777777777778
+      },
+      "contrast|colloquial_SHUF|csls": {
+        "rho": 0.0252819938484769,
+        "null": -0.008083659705938108,
+        "nuniq": 6.933333333333334
+      },
+      "contrast|colloquial_SHUF|sinkhorn": {
+        "rho": -0.004655755000693821,
+        "null": -0.0055317436599251184,
+        "nuniq": 7.0
+      },
+      "contrast|colloquial_SHUF|bal_axis": {
+        "rho": 0.0030979982620678013,
+        "null": -0.007317627762723887,
+        "nuniq": 7.0
+      }
+    }
+  }
+}

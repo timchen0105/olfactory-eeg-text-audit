@@ -1,0 +1,13 @@
+[Table 2, clean] k=1 | per-split in-fold detrend | 20 matched nulls | POST-ONLY
+
+  n = 45
+
+target       regime            raw     |mag   |xmodel   COMPOSITE     null        p
+intensity    zs            +0.1216  +0.0896   +0.0929     +0.0778  -0.0029   0.0000
+intensity    zs_detrend    +0.0779  +0.0727   +0.0494     +0.0505  -0.0062   0.0040
+pleasantness zs            +0.0881  +0.0499   +0.0494     +0.0377  -0.0009   0.0187
+pleasantness zs_detrend    +0.0779  +0.0459   +0.0397     +0.0255  +0.0015   0.1484
+
+[saved] t7hj2_table2_clean_POST-ONLY.json
+[read] These are the numbers Table 2 should print: in-fold detrended, scored within the
+       held-out odorant, and tested against a matched permutation null rather than zero.

@@ -1,0 +1,31 @@
+{
+  "t7hj2 (3 neutral odorants x 2 conc)": {
+    "intensity": {
+      "mean_eta2": 0.4356341111747095,
+      "median": 0.42302941795349547,
+      "n": 45
+    },
+    "pleasantness": {
+      "mean_eta2": 0.32723746993079794,
+      "median": 0.35404751355208114,
+      "n": 45
+    }
+  },
+  "fqw2m exp_2 (6 diverse odorants)": {
+    "intensity": {
+      "mean_eta2": 0.4368401570110122,
+      "median": 0.47407419427585895,
+      "n": 17
+    },
+    "familiarity": {
+      "mean_eta2": 0.26541242587053965,
+      "median": 0.2709590033164556,
+      "n": 17
+    },
+    "pleasantness": {
+      "mean_eta2": 0.6611321936332656,
+      "median": 0.6437258887333486,
+      "n": 17
+    }
+  }
+}

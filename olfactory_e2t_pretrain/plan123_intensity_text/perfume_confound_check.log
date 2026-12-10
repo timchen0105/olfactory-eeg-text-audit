@@ -1,0 +1,12 @@
+[perfume confound check] 10 subjects
+
+pleasantness (raw)              rho=+0.413  p=0.051
+pleasantness | position (partial) rho=-0.073  p=0.154   <== does valence survive removing time?
+intensity   | position (partial) rho=-0.105  p=0.203
+position itself (EEG->time)      rho=+0.773  p=0.004   <== how strong is the time signal
+
+WITHIN-run LOO-scent (5 scents each, run/time held constant):
+  pleasantness within-run rho=-0.255  vs shuffle null p=0.923  (>0 subj 2/10)
+  intensity    within-run rho=+0.235  vs shuffle null p=0.044  (>0 subj 6/10)
+
+[read] if pleasantness|position and WITHIN-run pleasantness both collapse to ~0/ns, the perfume 'valence alignment' is the RUN/TIME confound (run1=unpleasant, run2=pleasant), not valence.

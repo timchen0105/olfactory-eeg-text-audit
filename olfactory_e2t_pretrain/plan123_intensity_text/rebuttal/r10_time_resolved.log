@@ -1,0 +1,12 @@
+[Rebuttal T: time-resolved baseline] device=cuda | 45 participants | 100 epochs, 3 seeds | 5 shuffle draws
+  positive control (predict own low-gamma power, 6 participants): eegnet rho = +0.636
+  positive control (predict own low-gamma power, 6 participants): shallow rho = +0.729
+  [16s]
+
+  n = 45 | whole-trial ridge +0.0786 (Table 2 raw in-fold: +0.0786)
+model           rho     n>0  shuffled  pre-stim  vs 0 (t)  vs ridge (t)  (Wilcoxon)         diff 95% CI
+eegnet      +0.0353   28/45   +0.0098   +0.0029    0.0680        0.0755      0.0782   [-0.089, +0.002]
+shallow     +0.0544   29/45   +0.0065   +0.0121    0.0019        0.2691      0.3350   [-0.067, +0.017]
+
+  total 905s. 'vs 0' is a one-sample t, not the 200-draw matched null; the shuffled column is a sanity mean from 5 draws, not a test.
+[saved] rebuttal/r10_time_resolved.json

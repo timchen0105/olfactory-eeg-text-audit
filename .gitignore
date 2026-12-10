@@ -1,0 +1,7 @@
+# datasets are downloaded separately (see README, section 4)
+raw_data/
+data/
+# Python caches
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,13 @@
+[Table 2, clean] k=1 | per-split in-fold detrend | 200 matched nulls | WHOLE-EPOCH
+
+  n = 45
+
+target       regime            raw     |mag   |xmodel   COMPOSITE     null        p
+intensity    zs            +0.1256  +0.0842   +0.0986     +0.0758  -0.0016   0.0000
+intensity    zs_detrend    +0.0786  +0.0756   +0.0620     +0.0644  +0.0002   0.0006
+pleasantness zs            +0.0881  +0.0475   +0.0542     +0.0428  +0.0008   0.0068
+pleasantness zs_detrend    +0.0761  +0.0503   +0.0458     +0.0378  -0.0008   0.0374
+
+[saved] t7hj2_table2_clean_WHOLE-EPOCH.json
+[read] These are the numbers Table 2 should print: in-fold detrended, scored within the
+       held-out odorant, and tested against a matched permutation null rather than zero.

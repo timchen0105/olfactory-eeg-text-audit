@@ -1,0 +1,12 @@
+GROUND TRUTH: exactly ONE latent axis. A sound separability test must return ~0.
+
+  rating1 vs rating2                  = +0.482
+  raw rho(pred, rating)               = +0.5960 +- 0.0055
+  | other-axis MODEL     (control C)  = +0.1532 +- 0.0084
+  | magnitude AND model  (composite)  = +0.1508 +- 0.0085
+  fraction of runs with composite > 0 = 0.81
+
+  For reference the paper reports composite +0.068 (intensity) and +0.042
+  (pleasantness) on REAL data -- both SMALLER than this one-axis simulation.
+
+  => the composite partial is not a separability test.

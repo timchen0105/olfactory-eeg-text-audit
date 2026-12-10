@@ -1,0 +1,10 @@
+[Kato detrend-intensity] 22 subj | window 700_1200 | LOO-odor + shuffle-text null
+
+subset      condition  intensity rho  shuf-null       p
+ALL 10      raw               +0.263     -0.015   0.002
+ALL 10      detrend           +0.267     -0.015   0.001
+
+DROP Cyc    raw               +0.138     -0.018   0.036
+DROP Cyc    detrend           +0.144     -0.019   0.023
+
+[read] EXPECT: detrend ~= raw (interleaved -> no time confound to remove); and DROP-Cyc collapses (intensity was the Cyc outlier, not a broad noise-limited signal). Contrast perfume, where detrend LIFTED intensity (real-but-time-obscured). Kato intensity is outlier-driven, not rescuable.

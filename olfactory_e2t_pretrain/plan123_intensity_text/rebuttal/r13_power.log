@@ -1,0 +1,4 @@
+[r13: power] zs_detrend axis read-out, text - random gap over 45 participants: mean -0.0037, 95% CI [-0.0192, +0.0117], sd 0.0528
+  delta = 0.012: n = 155 participants (noncentral t, 80% power, two-sided .05); normal approximation 152.2
+  delta = 0.013: n = 132 participants (noncentral t, 80% power, two-sided .05); normal approximation 129.6
+[saved] rebuttal/r13_power.json

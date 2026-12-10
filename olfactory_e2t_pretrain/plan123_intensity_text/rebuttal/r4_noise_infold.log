@@ -1,0 +1,21 @@
+[Rebuttal C3: noise battery in-fold] 10 seed bases x 45 subjects | 4 ablations x 4 read-outs x 4 regimes
+
+  seed   8080 | cells 64 | PER-REP sig  1, max|rho| 0.0060 | AVG-PRED sig  0, max|rho| 0.0233
+  seed     11 | cells 64 | PER-REP sig  5, max|rho| 0.0074 | AVG-PRED sig  1, max|rho| 0.0338
+  seed    202 | cells 64 | PER-REP sig  0, max|rho| 0.0054 | AVG-PRED sig  1, max|rho| 0.0307
+  seed   3033 | cells 64 | PER-REP sig  8, max|rho| 0.0079 | AVG-PRED sig  6, max|rho| 0.0342
+  seed   4104 | cells 64 | PER-REP sig  1, max|rho| 0.0069 | AVG-PRED sig  3, max|rho| 0.0305
+  seed   5205 | cells 64 | PER-REP sig  4, max|rho| 0.0062 | AVG-PRED sig  3, max|rho| 0.0299
+  seed   6306 | cells 64 | PER-REP sig  4, max|rho| 0.0108 | AVG-PRED sig  3, max|rho| 0.0434
+  seed   7407 | cells 64 | PER-REP sig  1, max|rho| 0.0058 | AVG-PRED sig  1, max|rho| 0.0300
+  seed   9509 | cells 64 | PER-REP sig  1, max|rho| 0.0073 | AVG-PRED sig  1, max|rho| 0.0315
+  seed  12610 | cells 64 | PER-REP sig  4, max|rho| 0.0092 | AVG-PRED sig  3, max|rho| 0.0421
+
+  ablated seed x cell values (PER-REP): n = 640, max |rho| = 0.0108, mean = +0.0002
+  real input, PER-REP (identical across seeds except the shuffled-train draw):
+    cv         numeric=+0.1217  text_axis=+0.1069  text_argmax=+0.0367  text_sinkhorn=+0.1025
+    detrend    numeric=+0.0930  text_axis=+0.0790  text_argmax=+0.0494  text_sinkhorn=+0.0704
+    zs         numeric=+0.1256  text_axis=+0.0862  text_argmax=+0.0622  text_sinkhorn=+0.0868
+    zs_detrend numeric=+0.0786  text_axis=+0.0716  text_argmax=+0.0413  text_sinkhorn=+0.0502
+
+[saved] rebuttal/r4_noise_infold.json

@@ -1,0 +1,24 @@
+# Conda equivalent of requirements.txt. Reference platform: Ubuntu 24.04.3 LTS, 20 CPU cores.
+# Everything runs on CPU except the two deep baselines (rebuttal/r10*.py), which used one GPU;
+# otherwise the torch build is only needed to host the frozen sentence encoder.
+#
+#   conda env create -f environment.yml
+#   conda activate olfactory-e2t
+#   export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+name: olfactory-e2t
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10.19
+  - numpy=2.2.6
+  - scipy=1.15.3
+  - pandas=2.3.3
+  - scikit-learn=1.7.2
+  - joblib=1.5.3
+  - h5py=3.16.0
+  - matplotlib=3.10.8
+  - pip
+  - pip:
+      - mne==1.12.1
+      - sentence-transformers==5.6.0
+      - torch==2.10.0

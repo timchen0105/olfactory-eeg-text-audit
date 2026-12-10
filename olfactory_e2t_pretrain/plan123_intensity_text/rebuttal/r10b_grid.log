@@ -1,0 +1,100 @@
+[Rebuttal T2: grid] device=cuda | 45 participants | 8 training settings x 2 models, epochs (20, 50, 100) | cached in 2s
+  eegnet lr=0.001 drop=0.5 wd=0.0001: 91s (total 93s)
+  shallow lr=0.001 drop=0.5 wd=0.0001: 71s (total 163s)
+  eegnet lr=0.0003 drop=0.5 wd=0.0001: 88s (total 251s)
+  shallow lr=0.0003 drop=0.5 wd=0.0001: 71s (total 322s)
+  eegnet lr=0.001 drop=0.25 wd=0.0001: 88s (total 410s)
+  shallow lr=0.001 drop=0.25 wd=0.0001: 70s (total 480s)
+  eegnet lr=0.0003 drop=0.25 wd=0.0001: 88s (total 568s)
+  shallow lr=0.0003 drop=0.25 wd=0.0001: 71s (total 639s)
+  eegnet lr=0.001 drop=0.5 wd=0.01: 88s (total 727s)
+  shallow lr=0.001 drop=0.5 wd=0.01: 71s (total 797s)
+  eegnet lr=0.0003 drop=0.5 wd=0.01: 88s (total 885s)
+  shallow lr=0.0003 drop=0.5 wd=0.01: 71s (total 956s)
+  eegnet lr=0.001 drop=0.25 wd=0.01: 88s (total 1044s)
+  shallow lr=0.001 drop=0.25 wd=0.01: 71s (total 1115s)
+  eegnet lr=0.0003 drop=0.25 wd=0.01: 88s (total 1203s)
+  shallow lr=0.0003 drop=0.25 wd=0.01: 71s (total 1273s)
+n = 45 | whole-trial ridge (alpha = 100) +0.0786
+
+eegnet: 24 complete settings | lr  drop  wd  epochs | rho  n>0  p vs ridge (t) (Wilcoxon) | sorted by rho
+  0.001  0.5  0.01   20   +0.0381  29/45  0.0952  0.0997
+  0.001  0.5  0.0001 20   +0.0381  29/45  0.0951  0.1021
+  0.001  0.25 0.0001 20   +0.0360  30/45  0.0785  0.0502
+  0.001  0.25 0.01   20   +0.0358  30/45  0.0779  0.0475
+  0.001  0.5  0.0001 100  +0.0353  28/45  0.0755  0.0782
+  0.001  0.5  0.01   100  +0.0353  28/45  0.0756  0.0821
+  0.0003 0.5  0.0001 100  +0.0352  30/45  0.0752  0.0574
+  0.0003 0.5  0.01   100  +0.0352  30/45  0.0747  0.0574
+  0.0003 0.5  0.0001 50   +0.0348  27/45  0.0685  0.0589
+  0.0003 0.5  0.01   50   +0.0347  27/45  0.0682  0.0589
+  0.0003 0.25 0.01   50   +0.0343  29/45  0.0635  0.0329
+  0.001  0.25 0.0001 100  +0.0342  29/45  0.0696  0.0559
+  0.001  0.5  0.0001 50   +0.0342  31/45  0.0600  0.0654
+  0.001  0.25 0.01   100  +0.0342  29/45  0.0693  0.0559
+  0.0003 0.25 0.0001 50   +0.0341  29/45  0.0626  0.0329
+  0.0003 0.5  0.01   20   +0.0341  27/45  0.0442  0.0489
+  0.0003 0.5  0.0001 20   +0.0341  27/45  0.0441  0.0489
+  0.001  0.5  0.01   50   +0.0340  31/45  0.0594  0.0654
+  0.0003 0.25 0.0001 100  +0.0339  30/45  0.0629  0.0369
+  0.001  0.25 0.0001 50   +0.0339  29/45  0.0614  0.0369
+  0.0003 0.25 0.01   100  +0.0339  30/45  0.0620  0.0359
+  0.001  0.25 0.01   50   +0.0338  29/45  0.0607  0.0349
+  0.0003 0.25 0.0001 20   +0.0334  28/45  0.0477  0.0450
+  0.0003 0.25 0.01   20   +0.0334  28/45  0.0476  0.0450
+  best: (0.001, 0.5, 0.01, 20) rho +0.0381, p vs ridge 0.0952 (Wilcoxon 0.0997)
+  settings with mean above ridge: 0/24; significantly above: 0; significantly below: 4 (uncorrected)
+  setting chosen on the other participants: rho +0.0350, p vs ridge 0.0740 (Wilcoxon 0.0743)
+  r10's own setting here: +0.0353 (r10: +0.0353)
+
+shallow: 24 complete settings | lr  drop  wd  epochs | rho  n>0  p vs ridge (t) (Wilcoxon) | sorted by rho
+  0.001  0.5  0.01   100  +0.0550  28/45  0.2831  0.3523
+  0.001  0.5  0.0001 100  +0.0543  29/45  0.2685  0.3350
+  0.0003 0.25 0.01   20   +0.0528  26/45  0.2563  0.2570
+  0.0003 0.25 0.0001 20   +0.0526  26/45  0.2540  0.2430
+  0.0003 0.5  0.01   20   +0.0496  29/45  0.2105  0.2209
+  0.0003 0.5  0.0001 20   +0.0496  29/45  0.2105  0.2252
+  0.0003 0.5  0.0001 50   +0.0480  25/45  0.1794  0.2209
+  0.0003 0.5  0.01   50   +0.0480  25/45  0.1795  0.2166
+  0.0003 0.5  0.0001 100  +0.0479  26/45  0.1671  0.2042
+  0.0003 0.5  0.01   100  +0.0479  26/45  0.1666  0.2042
+  0.001  0.25 0.01   100  +0.0472  30/45  0.1457  0.1498
+  0.0003 0.25 0.01   100  +0.0462  28/45  0.1451  0.1631
+  0.001  0.25 0.0001 100  +0.0462  30/45  0.1301  0.1466
+  0.0003 0.25 0.0001 100  +0.0461  28/45  0.1444  0.1597
+  0.001  0.5  0.0001 50   +0.0461  28/45  0.1307  0.1773
+  0.001  0.5  0.01   50   +0.0454  28/45  0.1226  0.1631
+  0.0003 0.25 0.01   50   +0.0447  26/45  0.1234  0.1147
+  0.0003 0.25 0.0001 50   +0.0447  26/45  0.1224  0.1147
+  0.001  0.5  0.01   20   +0.0444  28/45  0.1298  0.1597
+  0.001  0.25 0.0001 50   +0.0440  29/45  0.1248  0.1373
+  0.001  0.5  0.0001 20   +0.0438  28/45  0.1233  0.1530
+  0.001  0.25 0.01   50   +0.0435  29/45  0.1206  0.1373
+  0.001  0.25 0.0001 20   +0.0431  29/45  0.1141  0.1045
+  0.001  0.25 0.01   20   +0.0429  29/45  0.1125  0.1070
+  best: (0.001, 0.5, 0.01, 100) rho +0.0550, p vs ridge 0.2831 (Wilcoxon 0.3523)
+  settings with mean above ridge: 0/24; significantly above: 0; significantly below: 0 (uncorrected)
+  setting chosen on the other participants: rho +0.0487, p vs ridge 0.1661 (Wilcoxon 0.2042)
+  r10's own setting here: +0.0543 (r10: +0.0544)
+Traceback (most recent call last):
+  File "olfactory_e2t_pretrain/plan123_intensity_text/rebuttal/r10b_grid.py", line 151, in <module>
+    main()
+  File "olfactory_e2t_pretrain/plan123_intensity_text/rebuttal/r10b_grid.py", line 147, in main
+    report()
+  File "olfactory_e2t_pretrain/plan123_intensity_text/rebuttal/r10b_grid.py", line 128, in report
+    json.dump(summ, open(os.path.join(OUT, 'r10b_grid.json'), 'w'), indent=1)
+  File "<conda-env>/lib/python3.10/json/__init__.py", line 179, in dump
+    for chunk in iterable:
+  File "<conda-env>/lib/python3.10/json/encoder.py", line 431, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "<conda-env>/lib/python3.10/json/encoder.py", line 405, in _iterencode_dict
+    yield from chunks
+  File "<conda-env>/lib/python3.10/json/encoder.py", line 405, in _iterencode_dict
+    yield from chunks
+  File "<conda-env>/lib/python3.10/json/encoder.py", line 405, in _iterencode_dict
+    yield from chunks
+  File "<conda-env>/lib/python3.10/json/encoder.py", line 438, in _iterencode
+    o = _default(o)
+  File "<conda-env>/lib/python3.10/json/encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type int64 is not JSON serializable

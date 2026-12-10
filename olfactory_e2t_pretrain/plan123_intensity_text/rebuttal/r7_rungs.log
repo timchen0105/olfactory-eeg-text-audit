@@ -1,0 +1,17 @@
+[Rebuttal D: rungs] zs_detrend in-fold | 200 nulls (numeric, text)
+
+  n = 45
+  training trials per rung (per participant x held-out split): min 10, median 13, max 14  (equal-frequency by construction)
+  held-out trials per rung, summed over participants: [158, 550, 779, 761, 783, 705, 1011]
+
+code           full   middle (rungs 1-5)  p mid vs null  n>0 mid
+numeric     +0.0786              +0.0416         0.0243   26/45
+text        +0.0716              +0.0276         0.1380   26/45
+integer     +0.0762              +0.0332                  24/45
+random(20)  +0.0754              +0.0339                  26/45
+
+  middle rungs, text vs random: p = 0.4678; text vs integer: p = 0.5371
+  rung profile (numeric): mean z-scored prediction per rung 0..6 = +0.01 -0.01 +0.00 -0.13 -0.07 +0.01 +0.10 | per-participant monotonicity rho median +0.07
+  rung profile (text): mean z-scored prediction per rung 0..6 = -0.04 -0.03 +0.03 -0.11 -0.08 -0.01 +0.10 | per-participant monotonicity rho median +0.11
+
+[saved] rebuttal/r7_rungs.json   [check] full numeric = +0.0786, text = +0.0716

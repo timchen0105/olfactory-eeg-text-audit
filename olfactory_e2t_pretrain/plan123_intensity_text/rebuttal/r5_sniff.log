@@ -1,0 +1,21 @@
+[Rebuttal B: sniff] alignment gate: absent subject 8 skipped (108 odor trials)
+   inhale vs exhale magnitude, presentation mapping: median rho +0.118, positive 32/45
+   inhale vs exhale magnitude, file         mapping: median rho +0.004, positive 23/45
+   inhale vs exhale magnitude, shift        mapping: median rho -0.048, positive 17/45
+   permutation p (presentation mapping vs 1000 within-subject shuffles) = 0.0010
+
+  n = 45 participants; odor trials with sniff values per participant: median 107; sniff AUC = 0 on 85% of odor trials (as released)
+
+  zs_detrend (in-fold), NNULL=200
+metric                 mean    NULLx     p_x    NULLw     p_w  p_w(Wil)     n>0
+raw                 +0.0786  -0.0013  0.0000  +0.0130  0.0002    0.0006   34/45
+pD_both             +0.0644  -0.0008  0.0005  +0.0137  0.0051    0.0038   32/45
+pS_sniff            +0.0747  -0.0010  0.0000  +0.0119  0.0003    0.0006   32/45
+pG_comp_sniff       +0.0693  -0.0007  0.0005  +0.0153  0.0048    0.0057   32/45
+pH_all              +0.0499  -0.0001  0.0158  +0.0028  0.0261    0.0359   26/45
+sniff_inh_rating    -0.0052  -0.0003  0.7785  +0.0022  0.6379    0.5759   21/45
+sniff_auc_rating    +0.0017  -0.0005  0.9105  -0.0039  0.7150    0.6452   24/43
+pred_inh            +0.0282  +0.0009  0.1317  +0.0130  0.2700    0.4266   28/45
+pred_auc            -0.0270  -0.0000  0.0959  -0.0136  0.0820    0.1761   19/43
+
+[saved] rebuttal/r5_sniff.json   [check] raw/pD_both must equal Table 2: +0.0786 / +0.0644

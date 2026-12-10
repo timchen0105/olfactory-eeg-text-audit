@@ -1,0 +1,8 @@
+[top-1 significance] 45 subj | chance 1/7 = 0.1429
+
+model                                    top-1  shufChance  p vs 1/7  p vs shuf  >chance
+ridge (natural value-bin)               0.1486      0.1429    0.1604     0.1657    25/45
+ridge + RANK-CALIBRATION                0.1544      0.1431    0.0262     0.0303    27/45
+balanced classifier (loss reweight)     0.1639      0.1427    0.0017     0.0017    35/45
+
+[read] even if slightly >chance, top-1 ~0.15-0.16 = correct 1-in-6/7 = wrong ~84% of the time; the rank-calibration proved rho is UNCHANGED, so any top-1 bump is distribution-matching, not new info.

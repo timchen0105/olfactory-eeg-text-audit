@@ -1,0 +1,27 @@
+[perfume] per-scent intensity / pleasantness (23-rater panel):
+  No.31  intensity=+0.09  pleasant=-2.09
+  No.38  intensity=-0.45  pleasant=-0.09
+  No.22  intensity=-2.73  pleasant=+1.64
+  No.25  intensity=-0.36  pleasant=-3.55
+  No.46  intensity=+1.18  pleasant=-1.27
+  No.12  intensity=+1.64  pleasant=+4.18
+  No.50  intensity=-1.73  pleasant=+1.91
+  No.14  intensity=+0.00  pleasant=+2.55
+  No.13  intensity=-0.82  pleasant=+0.00
+  No.4   intensity=+1.73  pleasant=-0.09
+
+[perfume] 10 subjects, 300 trials, feat dim 192, INTERLEAVED
+
+================  ALL 10  ================
+  INTENSITY (text axis)  rho=+0.041  vs shuffle-text null p=0.303  (null mean -0.077, 95% +0.429)
+  pleasantness (control) rho=+0.413  vs shuffle-text null p=0.051  (null mean -0.082, 95% +0.417)
+  RANDOM scalar (acid)   rho=-0.328  vs shuffle-text null p=0.803  (null mean -0.089, 95% +0.412)
+  null-of-nulls: 15/300 random vectors reach p<.05 (5%; ~5% = no inflation)
+
+================  DROP most-intense (No.4)  ================
+  INTENSITY (text axis)  rho=-0.195  vs shuffle-text null p=0.599  (null mean -0.082, 95% +0.433)
+  pleasantness (control) rho=+0.558  vs shuffle-text null p=0.022  (null mean -0.084, 95% +0.428)
+  RANDOM scalar (acid)   rho=+0.087  vs shuffle-text null p=0.263  (null mean -0.080, 95% +0.435)
+  null-of-nulls: 21/300 random vectors reach p<.05 (7%; ~5% = no inflation)
+
+[read] POSITIVE = INTENSITY rho above shuffle-text null (p<.05), RANDOM acid not sig, ideally survives drop-outlier. Compare to Kato (Cyc-driven) and t7hj2 (clean). Caveats: panel-not-subject, per-scent, 3 reps.

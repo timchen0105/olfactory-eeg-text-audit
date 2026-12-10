@@ -1,0 +1,10 @@
+[perfume detrend-then-aggregate] 10 subj | leave-one-scent-out + shuffle-text null | target=panel intensity
+
+condition                    intensity rho  shuf-null       p
+RAW (time NOT removed)              +0.041     -0.077   0.303
+DETREND (time removed)              +0.275     -0.020   0.027
+
+--- contrast: t7hj2 (per-trial subject-matched ratings, ~120 trials/subj) ---
+   t7hj2 averaging curve: k=1 rho +0.06 -> k=8 rho +0.15 (climbs; rich per-trial signal)
+
+[read] 'Detrend-then-aggregate' WORKS on perfume: removing time lifts intensity from ~0 (ns) to ~+0.28 (p<.05, above the shuffle null). But perfume is per-scent (3 trials/scent, 10 scents, PANEL ratings) => already maxed; it cannot climb like t7hj2. The right method rescues a real-but-obscured signal; it cannot manufacture the rich per-trial signal perfume lacks.

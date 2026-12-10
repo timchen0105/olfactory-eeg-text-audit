@@ -1,0 +1,10 @@
+[perfume CVCR] remove acquisition-time from features, then decode
+
+  RAW (no deconfound)                     pleasant rho=+0.413 p=0.051 | intensity rho=+0.041 p=0.303
+  CVCR: features detrended on position    pleasant rho=-0.333 p=0.961 | intensity rho=+0.275 p=0.027
+
+  WITHIN-run (leakage-proof gold standard, time held constant):
+    pleasant   within-run rho=-0.255  p=0.923
+    intensity  within-run rho=+0.235  p=0.044
+
+[read] If CVCR 'recovers' pleasant but WITHIN-run pleasant stays null -> the CVCR bump is confound-LEAKAGE (position corr pleasant 0.486), NOT valence. Deconfounding removes time; it cannot create a valence signal that within-run shows is absent.

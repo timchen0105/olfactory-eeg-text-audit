@@ -1,0 +1,12 @@
+[averaging curve] 45 subjects | pseudo-trial averaging by rating
+
+ k (trials avg)  mean rho      SE   p vs 0    >0
+              1    +0.062   0.021  4.5e-03  29/45
+              2    +0.088   0.025  1.0e-03  29/45
+              3    +0.117   0.030  3.3e-04  31/45
+              4    +0.119   0.038  3.4e-03  33/45
+              6    +0.152   0.043  1.0e-03  29/45
+              8    +0.150   0.056  1.0e-02  28/45
+
+[saved] <PROJECT_ROOT>/olfactory_e2t_pretrain/plan123_intensity_text/report_averaging_curve.png
+[read] rho should climb monotonically with k -> averaging cancels noise, revealing the signal is real (noise-limited), not absent. Single-trial (k=1) stays the deployable/headline number.

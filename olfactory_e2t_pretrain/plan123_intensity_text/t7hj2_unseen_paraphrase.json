@@ -1,0 +1,235 @@
+{
+  "n_subjects": 45,
+  "nnull": 10,
+  "train_ladder": [
+    "no odor at all, nothing detectable",
+    "a very faint, barely noticeable smell",
+    "a faint, weak smell",
+    "a mild, moderate smell",
+    "a clearly noticeable smell",
+    "a strong smell",
+    "a very strong, intense, overpowering smell"
+  ],
+  "test_ladders": {
+    "paraphrase": [
+      "I cannot sense anything in the air",
+      "there is the merest hint of something",
+      "the scent is slight and easily missed",
+      "an average, middling aroma",
+      "the aroma is plainly present",
+      "a powerful, pronounced odour",
+      "the fragrance is overwhelming and hard to bear"
+    ],
+    "colloquial": [
+      "nothing at all, like breathing clean air",
+      "just a whisper of something, almost imaginary",
+      "you have to concentrate to catch it",
+      "it is there, neither soft nor sharp",
+      "easy to pick up without trying",
+      "it fills the whole room",
+      "it hits you in the face and lingers"
+    ]
+  },
+  "summary": {
+    "cv": {
+      "SEEN_train_ladder": {
+        "rho": 0.03981680121931228,
+        "null_rho": 0.0008886357532758158,
+        "p": 0.008773415721580717,
+        "skill": -0.1030210390488471,
+        "macro": 1.8870347086202903,
+        "n_rungs_used": 5.533333333333333
+      },
+      "ordinal_hand": {
+        "rho": 0.08298710925379534,
+        "null_rho": -0.01746364562459368,
+        "p": 5.212062589374087e-06,
+        "skill": 0.003412192946442241,
+        "macro": 1.7083841645820128,
+        "n_rungs_used": 3.511111111111111
+      },
+      "paraphrase": {
+        "rho": 0.039043844030400066,
+        "null_rho": -0.0017658774536420143,
+        "p": NaN,
+        "skill": -0.08357489962043936,
+        "macro": 1.8509479113282743,
+        "n_rungs_used": 1.8222222222222222
+      },
+      "paraphrase_SHUF": {
+        "rho": 0.02622125334460853,
+        "null_rho": 0.0012345180878342498,
+        "p": NaN,
+        "skill": -0.08539704710842108,
+        "macro": 1.8540643723376296,
+        "n_rungs_used": 1.8222222222222222
+      },
+      "colloquial": {
+        "rho": 0.16668050336969056,
+        "null_rho": 0.00783136946889569,
+        "p": NaN,
+        "skill": -0.7389130488170955,
+        "macro": 2.999614845938375,
+        "n_rungs_used": 1.0222222222222221
+      },
+      "colloquial_SHUF": {
+        "rho": 0.16668050336969056,
+        "null_rho": -0.012787855255201971,
+        "p": NaN,
+        "skill": -0.0787792833957243,
+        "macro": 1.855987394957984,
+        "n_rungs_used": 1.0222222222222221
+      }
+    },
+    "detrend": {
+      "SEEN_train_ladder": {
+        "rho": 0.03718026728467302,
+        "null_rho": 0.0012551219126310288,
+        "p": 0.010726581779272498,
+        "skill": -0.09218635141896987,
+        "macro": 1.8685050062910156,
+        "n_rungs_used": 5.2444444444444445
+      },
+      "ordinal_hand": {
+        "rho": 0.0707333999740184,
+        "null_rho": -0.015046736612341176,
+        "p": 1.4105603381405511e-05,
+        "skill": -0.0005707982317627443,
+        "macro": 1.715478600797044,
+        "n_rungs_used": 3.6222222222222222
+      },
+      "paraphrase": {
+        "rho": 0.03061261465592918,
+        "null_rho": 0.0066410507607161,
+        "p": NaN,
+        "skill": -0.08532702243964356,
+        "macro": 1.8538481825478732,
+        "n_rungs_used": 1.711111111111111
+      },
+      "paraphrase_SHUF": {
+        "rho": 0.011750707127891261,
+        "null_rho": -1.700133685725734e-05,
+        "p": NaN,
+        "skill": -0.08627116048451798,
+        "macro": 1.8554919433660406,
+        "n_rungs_used": 1.711111111111111
+      },
+      "colloquial": {
+        "rho": 0.14026664066087122,
+        "null_rho": 0.018011186449722758,
+        "p": NaN,
+        "skill": -0.7384708155390416,
+        "macro": 2.9988095238095243,
+        "n_rungs_used": 1.0222222222222221
+      },
+      "colloquial_SHUF": {
+        "rho": -0.14026664066087122,
+        "null_rho": -0.026710173100273044,
+        "p": NaN,
+        "skill": -0.07966374995183213,
+        "macro": 1.857539682539683,
+        "n_rungs_used": 1.0222222222222221
+      }
+    },
+    "zs": {
+      "SEEN_train_ladder": {
+        "rho": 0.06022521746165764,
+        "null_rho": -0.007615197751894495,
+        "p": 0.0001706165961580176,
+        "skill": -0.09868876093928237,
+        "macro": 1.8718352808618914,
+        "n_rungs_used": 5.355555555555555
+      },
+      "ordinal_hand": {
+        "rho": 0.07029797062432952,
+        "null_rho": -0.01050420170310414,
+        "p": 0.000172466374718064,
+        "skill": -0.0011573718727883584,
+        "macro": 1.7161364341126244,
+        "n_rungs_used": 3.466666666666667
+      },
+      "paraphrase": {
+        "rho": 0.030945117696771655,
+        "null_rho": -0.015495201655985495,
+        "p": NaN,
+        "skill": -0.09502356012892914,
+        "macro": 1.854674570682974,
+        "n_rungs_used": 1.9333333333333333
+      },
+      "paraphrase_SHUF": {
+        "rho": 0.01847646548214129,
+        "null_rho": -0.014928801448411435,
+        "p": NaN,
+        "skill": -0.09696798683172012,
+        "macro": 1.858058402848319,
+        "n_rungs_used": 1.9333333333333333
+      },
+      "colloquial": {
+        "rho": 0.1265541880111343,
+        "null_rho": 0.020994716950422803,
+        "p": NaN,
+        "skill": -0.7082160283370876,
+        "macro": 2.998412698412699,
+        "n_rungs_used": 1.0444444444444445
+      },
+      "colloquial_SHUF": {
+        "rho": -0.02119072581744732,
+        "null_rho": 0.020994716950422803,
+        "p": NaN,
+        "skill": -0.07063141062135708,
+        "macro": 1.856916099773243,
+        "n_rungs_used": 1.0444444444444445
+      }
+    },
+    "zs_detrend": {
+      "SEEN_train_ladder": {
+        "rho": 0.009390497178313638,
+        "null_rho": -0.004286256684503089,
+        "p": 0.35919902288930805,
+        "skill": -0.1229446530016208,
+        "macro": 1.914806082754262,
+        "n_rungs_used": 5.555555555555555
+      },
+      "ordinal_hand": {
+        "rho": 0.06576639164435119,
+        "null_rho": -0.011939669289037624,
+        "p": 9.59137025947502e-05,
+        "skill": 0.0010106660353667548,
+        "macro": 1.7123508753410717,
+        "n_rungs_used": 3.488888888888889
+      },
+      "paraphrase": {
+        "rho": 0.023343575426588225,
+        "null_rho": -0.002192316931084491,
+        "p": NaN,
+        "skill": -0.094461648935971,
+        "macro": 1.8536395042347427,
+        "n_rungs_used": 1.7555555555555555
+      },
+      "paraphrase_SHUF": {
+        "rho": 0.01584146540496318,
+        "null_rho": -4.459060162451825e-05,
+        "p": NaN,
+        "skill": -0.09615331011811751,
+        "macro": 1.856409669280818,
+        "n_rungs_used": 1.7555555555555555
+      },
+      "colloquial": {
+        "rho": 0.12348446850407777,
+        "null_rho": 0.0410557117376564,
+        "p": NaN,
+        "skill": -0.7078805960001858,
+        "macro": 2.997792894935752,
+        "n_rungs_used": 1.0444444444444445
+      },
+      "colloquial_SHUF": {
+        "rho": -0.12348446850407777,
+        "null_rho": -0.007661214185369435,
+        "p": NaN,
+        "skill": -0.0712539675955257,
+        "macro": 1.858019652305367,
+        "n_rungs_used": 1.0444444444444445
+      }
+    }
+  }
+}

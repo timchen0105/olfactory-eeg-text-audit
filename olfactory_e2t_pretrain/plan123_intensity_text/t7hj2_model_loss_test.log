@@ -1,0 +1,12 @@
+[model/loss test] 45 subjects | chance top-1 = 1/7 = 0.143 | true extreme-rate = 0.286
+
+model                                        rho   p(rho)  top1_val  top1_rank    adj  extreme%
+Ridge a=100 (baseline)                    +0.062   0.0045     0.141      0.154  0.290      0.1%
+Ridge a=1 (weak reg)                      +0.088   0.0001     0.160      0.154  0.307      3.6%
+GradientBoosting                          +0.078   0.0000     0.152      0.150  0.300      3.0%
+Ridge + RANK-CALIBRATION                  +0.062   0.0045     0.154      0.154  0.287     28.5%
+balanced 7-class logistic (loss reweight)  +0.089   0.0000     0.164      0.164  0.292     29.7%
+
+                                                         (value-bin) (rank-bin)   chance top1=0.143
+
+[read] rho = the INFORMATION (signal-limited). top1_val = natural binning (clusters middle -> below chance). top1_rank / rank-calibration / balanced-clf = 'dares' to predict extremes (extreme% up) -> top-1 ~chance, but rho does NOT improve. => changing model/loss redistributes predictions, it does not create information.

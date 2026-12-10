@@ -1,0 +1,24 @@
+# Exact versions used for every number in the paper.
+# Reference platform: Ubuntu 24.04.3 LTS, Python 3.10.19, 20 CPU cores; one GPU only for the
+# two deep baselines (rebuttal/r10_time_resolved.py, rebuttal/r10b_grid.py).
+#
+# Set these before running, for determinism as well as speed (joblib parallelises across
+# participants, so each worker must stay single-threaded):
+#   export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+
+numpy==2.2.6
+scipy==1.15.3
+pandas==2.3.3
+scikit-learn==1.7.2
+joblib==1.5.3
+h5py==3.16.0
+mne==1.12.1
+matplotlib==3.10.8
+
+# Frozen sentence encoder (all-MiniLM-L6-v2). Inference only -- never fine-tuned.
+sentence-transformers==5.6.0
+torch==2.10.0
+
+# RDKit is deliberately NOT a dependency: the eleven physicochemical descriptors used by
+# perfume_molecular_targets.py ship as data in perfume_molecular_desc.json, so that control
+# is reproducible without a cheminformatics toolchain.

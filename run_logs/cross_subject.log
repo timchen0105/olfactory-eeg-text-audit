@@ -1,0 +1,10 @@
+[cross-subject intensity] 45 participants | 20 matched nulls
+
+  within-subject (reference)   rho = +0.0849   null = +0.0012
+  loso                       rho = -0.0294   null = +0.0037   p = 0.0472   (45 subj., 15 above own null)
+  loso_zeroshot              rho = -0.0525   null = +0.0004   p = 0.0002   (45 subj., 14 above own null)
+
+================ VERDICT ================
+  within +0.0849  ->  new person -0.0294 (p=0.0472)  ->  new person AND new odorant -0.0525 (p=0.0002)
+  If loso is significant, the paper's 'does not transfer across people' is WRONG and
+  must be replaced by the measured number. If it is null, the claim is finally earned.

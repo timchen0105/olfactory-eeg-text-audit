@@ -1,0 +1,16 @@
+[in-fold detrend check] regime = zs_detrend, k = 1 is the paper's cell
+
+=== AS PUBLISHED (detrend on all trials) ===   n = 45
+target               raw      |mag   |xmodel   COMPOSITE         p
+intensity        +0.0844   +0.0802   +0.0661     +0.0682    0.0004
+pleasantness     +0.0799   +0.0540   +0.0497     +0.0419    0.0154
+
+=== IN-FOLD (trend fitted on training odorants only) ===   n = 45
+target               raw      |mag   |xmodel   COMPOSITE         p
+intensity        +0.0829   +0.0800   +0.0614     +0.0670    0.0005
+pleasantness     +0.0792   +0.0524   +0.0472     +0.0393    0.0209
+
+================ VERDICT ================
+  intensity composite:  published +0.0682  ->  in-fold +0.0670   (change -0.0012, -1.8%)
+  The paper prints +0.068. If in-fold lands within rounding of it, the leakage is
+  cosmetic and should simply be disclosed; if it drops, the headline must be restated.

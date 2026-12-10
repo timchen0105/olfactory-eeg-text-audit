@@ -1,0 +1,45 @@
+{
+  "pleasantness": {
+    "rho": -0.255,
+    "p_uncorrected": 0.9367031648417579,
+    "p_maxstat": 1.0
+  },
+  "AROUSAL": {
+    "rho": 0.23499999999999996,
+    "p_uncorrected": 0.04139793010349482,
+    "p_maxstat": 0.17074146292685366
+  },
+  "intensity": {
+    "rho": 0.009999999999999998,
+    "p_uncorrected": 0.44897755112244386,
+    "p_maxstat": 0.9235538223088846
+  },
+  "happy_memory": {
+    "rho": -0.21977310580745102,
+    "p_uncorrected": 0.992150392480376,
+    "p_maxstat": 1.0
+  },
+  "companionship": {
+    "rho": -0.18499999999999997,
+    "p_uncorrected": 0.8375081245937703,
+    "p_maxstat": 1.0
+  },
+  "liveliness": {
+    "rho": -0.05642880936468349,
+    "p_uncorrected": 0.6038198090095496,
+    "p_maxstat": 0.992450377481126
+  },
+  "naturalness": {
+    "rho": -0.3049999999999999,
+    "p_uncorrected": 1.0,
+    "p_maxstat": 1.0
+  },
+  "purchase_intent": {
+    "rho": -0.26,
+    "p_uncorrected": 0.9188540572971351,
+    "p_maxstat": 1.0
+  },
+  "arousal_partial_intensity": 0.014480432958296912,
+  "rating_corr_arousal_intensity": 0.498482545817653,
+  "m_eff": 5.000000000000001
+}
