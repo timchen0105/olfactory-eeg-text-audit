@@ -1,0 +1,26 @@
+[Rebuttal r17: Table 3 Int-A, paired t and Wilcoxon] 45 files | 200 matched nulls | whole epoch | in-fold detrending
+
+  n = 45
+
+  rating       regime      column              rho     null       t p  Wilcoxon p   reproduces stored
+  intensity    zs          raw             +0.1256  -0.0011 6.796e-09   2.069e-08   yes
+  intensity    zs          |magnitude      +0.0842  -0.0019 1.138e-05   2.368e-05   yes
+  intensity    zs          |cross-model    +0.0986  -0.0005 6.274e-08   1.153e-07   yes
+  intensity    zs          composite       +0.0758  -0.0016 3.389e-05   4.313e-05   yes
+  intensity    zs_detrend  raw             +0.0786  -0.0004 1.541e-05   3.834e-05   yes
+  intensity    zs_detrend  |magnitude      +0.0756  -0.0002  5.26e-05   0.0001187   yes
+  intensity    zs_detrend  |cross-model    +0.0620  -0.0012  0.000341   0.0004265   yes
+  intensity    zs_detrend  composite       +0.0644  +0.0002  0.000633    0.001127   yes
+  pleasantness zs          raw             +0.0881  -0.0001 0.0001209   8.548e-05   yes
+  pleasantness zs          |magnitude      +0.0475  -0.0002  0.001673    0.002737   yes
+  pleasantness zs          |cross-model    +0.0542  +0.0005  0.002633    0.005301   yes
+  pleasantness zs          composite       +0.0428  +0.0008  0.006842     0.01286   yes
+  pleasantness zs_detrend  raw             +0.0761  -0.0011 1.315e-05   1.185e-05   yes
+  pleasantness zs_detrend  |magnitude      +0.0503  -0.0010  0.006263    0.004221   yes
+  pleasantness zs_detrend  |cross-model    +0.0458  -0.0012  0.003752      0.0133   yes
+  pleasantness zs_detrend  composite       +0.0378  -0.0008   0.03739     0.03911   yes
+
+  every t-test result reproduces t7hj2_table2_clean_WHOLE-EPOCH.json: True
+  cells where the two tests fall on opposite sides of .05: none
+
+[saved] rebuttal/r17_inta_wilcoxon.json

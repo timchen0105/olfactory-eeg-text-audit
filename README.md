@@ -54,7 +54,7 @@ olfactory_e2t_pretrain/
         *.json  *.log                      their reference outputs
         README.md                          per-experiment notes written while the work was done
         rebuttal/                          analyses added after peer review, for the published version
-            r1_*.py ... r16_*.py           one script per analysis
+            r1_*.py ... r20_*.py           one script per analysis
             *.json  *.log                  their reference outputs and console transcripts
 ```
 
@@ -205,6 +205,47 @@ the earlier detrending convention, as the paper states; their scripts are listed
 `r10b_grid.log` ends in a traceback: the first run crashed while saving its results. The bug was
 fixed, and the results were written by rerunning the script with `--report`; that run's output is
 `r10b_grid_report.log`.
+
+### The Wilcoxon check (Method, Implementation)
+
+The paper's significance test across participants is a paired *t*-test of each participant's ρ
+against their own null mean, and it states that the Wilcoxon signed-rank test agrees at the .05
+level except where both are reported. These scripts add the Wilcoxon test wherever a reported *p*
+lacked one. Each recomputes the *t*-test and checks that it reproduces the stored value exactly;
+all do.
+
+| Claim | Script | Reference output |
+|---|---|---|
+| Table 3, `Int-A` rows (rerun with 200 matched nulls) | `rebuttal/r17_inta_wilcoxon.py` | `rebuttal/r17_inta_wilcoxon.json`, `.log` |
+| Table 3, `Int-B1` and `Int-B2` rows (rerun with 200 matched nulls) | `rebuttal/r18_intb_wilcoxon.py` | `rebuttal/r18_intb_wilcoxon.json`, `.log` |
+| trial averaging: text beats random codes in 2 of 18 cells under either test | `rebuttal/r19_averaging_wilcoxon.py` | `rebuttal/r19_averaging_wilcoxon.json`, `.log` |
+| Tables 4–7, the middle rungs, the personal sign, the timing windows and the concentration strata, from the shipped per-participant values (no refitting) | `rebuttal/r20_wilcoxon_from_saved.py` | `rebuttal/r20_wilcoxon_from_saved.json`, `.log` |
+
+The two tests fall on opposite sides of .05 in the two places the paper reports both: the odor-on
+window and a new participant in the cross-participant test (`rebuttal/r6_window.py`,
+`rebuttal/r14_cross_participant.py`). They also differ in six comparisons that the paper does not
+report:
+
+* three `Int-B` cells whose *p* the paper does not give (r18): one raw-column value of Table 3,
+  which carries no significance mark, and two cells from regimes that Table 3 does not print;
+* one unseen-paraphrase cell of the averaging analysis (r19);
+* the two bulb-ROI-versus-full-model contrasts (r20).
+
+At the stricter star levels the two tests differ more often, which is why the paper's statement is
+about .05. Among the reported results, the Wilcoxon *p* would take one star off two Table 3
+composites (`Int-A` intensity `zs-det`: .0011 against the *t*-test's .0006; pleasantness `zs`: .013
+against .007; both in r17). It is also above .01 in two of the three regimes where the Table 6
+caption says the integer code beats the text ladder at *p* < .01 (`cv`: .011 against .008;
+`detrend`: .026 against .009; both in r20), though still below .05. Unless a Wilcoxon value is
+printed beside it, every star and *p* that the paper gives for these paired comparisons comes from
+the *t*-test.
+
+Two kinds of test were not rerun:
+
+* The noise battery's tally of significant cells uses a one-sample *t*-test against zero, and the
+  paper reports it only as an unstable count.
+* The MAE and scrambled-ladder comparisons have *p* < 10⁻⁴, .51, .64 and .92, far from the
+  threshold.
 
 ### Analyses carried over from the submitted version
 

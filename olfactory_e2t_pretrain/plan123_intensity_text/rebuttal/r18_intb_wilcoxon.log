@@ -1,0 +1,113 @@
+[Rebuttal r18: Table 3 Int-B, paired t and Wilcoxon] 200 matched nulls | in-fold detrending | 10 random codes
+
+== exp_1 (Int-B1): 40 folders, 38 usable
+
+  regime      rating        column                rho       t p  Wilcoxon p   reproduces stored
+  cv          intensity     raw               +0.1849 6.947e-06   4.545e-06   yes
+  cv          intensity     |magnitude        +0.1070  0.003349    0.002279   yes (mean only)
+  cv          intensity     composite         +0.0361    0.2221      0.1892   yes
+  cv          intensity     text - random     -0.0062    0.5739      0.9429   yes
+  cv          familiarity   raw               +0.0494    0.1278      0.1147   yes
+  cv          familiarity   |magnitude        +0.0381    0.2764      0.4465   yes (mean only)
+  cv          familiarity   composite         +0.0140    0.7645      0.8634   yes
+  cv          familiarity   text - random     -0.0084    0.6484      0.9657   yes
+  cv          pleasantness  raw               +0.0855  0.003904     0.01305   yes
+  cv          pleasantness  |magnitude        +0.0973  0.005257     0.01047   yes (mean only)
+  cv          pleasantness  composite         +0.0664   0.03778     0.03313   yes
+  cv          pleasantness  text - random     +0.0114    0.4902      0.7524   yes
+  detrend     intensity     raw               +0.1171  0.002767    0.001101   yes
+  detrend     intensity     |magnitude        +0.0736   0.04311     0.02157   yes (mean only)
+  detrend     intensity     composite         +0.0299    0.3673      0.2096   yes
+  detrend     intensity     text - random     +0.0130    0.2534      0.1444   yes
+  detrend     familiarity   raw               -0.0065    0.7869      0.9087   yes
+  detrend     familiarity   |magnitude        -0.0077    0.7019      0.9087   yes (mean only)
+  detrend     familiarity   composite         -0.0628   0.02129     0.02071   yes
+  detrend     familiarity   text - random     -0.0062     0.673       0.636   yes
+  detrend     pleasantness  raw               +0.0786  0.004193    0.006918   yes
+  detrend     pleasantness  |magnitude        +0.0896  0.003685    0.004697   yes (mean only)
+  detrend     pleasantness  composite         +0.0689   0.01698     0.03846   yes
+  detrend     pleasantness  text - random     +0.0031    0.8793      0.9657   yes
+  zs          intensity     raw               +0.1349 0.0007435    0.000979   yes
+  zs          intensity     |magnitude        +0.0664   0.04135     0.04447   yes (mean only)
+  zs          intensity     composite         +0.0473   0.08984     0.09865   yes
+  zs          intensity     text - random     -0.0150     0.141      0.1485   yes
+  zs          familiarity   raw               +0.0042    0.9685      0.9543   yes
+  zs          familiarity   |magnitude        -0.0208    0.5335      0.4639   yes (mean only)
+  zs          familiarity   composite         -0.0097      0.79      0.7093   yes
+  zs          familiarity   text - random     -0.0160    0.2447       0.328   yes
+  zs          pleasantness  raw               +0.0753    0.0112     0.01144   yes
+  zs          pleasantness  |magnitude        +0.0841  0.001845    0.001385   yes (mean only)
+  zs          pleasantness  composite         +0.0776  0.005346    0.005996   yes
+  zs          pleasantness  text - random     +0.0377   0.08474      0.1216   yes
+  zs_detrend  intensity     raw               +0.0654   0.05231     0.03846   yes   <-- opposite sides of .05
+  zs_detrend  intensity     |magnitude        +0.0439    0.1425      0.1795   yes (mean only)
+  zs_detrend  intensity     composite         +0.0519   0.08403      0.1444   yes
+  zs_detrend  intensity     text - random     -0.0063    0.6211      0.3806   yes
+  zs_detrend  familiarity   raw               -0.0303    0.3287      0.3499   yes
+  zs_detrend  familiarity   |magnitude        -0.0534    0.0723       0.108   yes (mean only)
+  zs_detrend  familiarity   composite         -0.0367    0.1914      0.1992   yes
+  zs_detrend  familiarity   text - random     -0.0365  0.006151    0.004935   yes
+  zs_detrend  pleasantness  raw               +0.0407    0.1692      0.2204   yes
+  zs_detrend  pleasantness  |magnitude        +0.0373    0.1952      0.2204   yes (mean only)
+  zs_detrend  pleasantness  composite         +0.0371    0.2471      0.2432   yes
+  zs_detrend  pleasantness  text - random     +0.0397   0.07701     0.06728   yes
+
+  every t-test result reproduces fqw2m_multitarget_exp1.json: True
+  opposite sides of .05: ['Int-B1|zs_detrend|intensity|raw']
+
+== exp_2 (Int-B2): 20 folders, 18 usable
+
+  regime      rating        column                rho       t p  Wilcoxon p   reproduces stored
+  cv          intensity     raw               +0.1164 3.383e-05   0.0001068   yes
+  cv          intensity     |magnitude        +0.0852 0.0002841   0.0005341   yes (mean only)
+  cv          intensity     composite         +0.0615  0.003981    0.003365   yes
+  cv          intensity     text - random     +0.0119    0.3841      0.8317   yes
+  cv          familiarity   raw               +0.1461 0.0003439   0.0001907   yes
+  cv          familiarity   |magnitude        +0.0847   0.01119     0.01387   yes (mean only)
+  cv          familiarity   composite         +0.0441    0.1142      0.1297   yes
+  cv          familiarity   text - random     +0.0143    0.2264      0.2288   yes
+  cv          pleasantness  raw               +0.0163     0.634      0.6397   yes
+  cv          pleasantness  |magnitude        +0.0040    0.8507       0.766   yes (mean only)
+  cv          pleasantness  composite         -0.0042     0.933           1   yes
+  cv          pleasantness  text - random     +0.0105    0.4623      0.3692   yes
+  detrend     intensity     raw               +0.0725   0.01347     0.01387   yes
+  detrend     intensity     |magnitude        +0.0480   0.08252     0.05994   yes (mean only)
+  detrend     intensity     composite         +0.0452   0.04632     0.08143   yes   <-- opposite sides of .05
+  detrend     intensity     text - random     +0.0008    0.9536      0.9661   yes
+  detrend     familiarity   raw               +0.0270    0.3876      0.2121   yes
+  detrend     familiarity   |magnitude        -0.0081    0.6956      0.9661   yes (mean only)
+  detrend     familiarity   composite         -0.0258    0.3009      0.3692   yes
+  detrend     familiarity   text - random     +0.0031    0.7612       0.865   yes
+  detrend     pleasantness  raw               -0.0029     0.937      0.9323   yes
+  detrend     pleasantness  |magnitude        -0.0093    0.7431      0.9661   yes (mean only)
+  detrend     pleasantness  composite         -0.0183    0.5153      0.4683   yes
+  detrend     pleasantness  text - random     +0.0243    0.2791      0.1964   yes
+  zs          intensity     raw               +0.1191 6.793e-05   5.341e-05   yes
+  zs          intensity     |magnitude        +0.0883 0.0001322   0.0001068   yes (mean only)
+  zs          intensity     composite         +0.0814 0.0002464   0.0001907   yes
+  zs          intensity     text - random     +0.0235    0.0976       0.154   yes
+  zs          familiarity   raw               +0.0960   0.01804     0.01823   yes
+  zs          familiarity   |magnitude        +0.0596   0.08112      0.2288   yes (mean only)
+  zs          familiarity   composite         +0.0333    0.3103      0.3927   yes
+  zs          familiarity   text - random     +0.0087    0.3962      0.4683   yes
+  zs          pleasantness  raw               +0.0416    0.1827      0.3247   yes
+  zs          pleasantness  |magnitude        +0.0235    0.2972      0.1187   yes (mean only)
+  zs          pleasantness  composite         +0.0548   0.05596     0.03036   yes   <-- opposite sides of .05
+  zs          pleasantness  text - random     -0.0129     0.445      0.5798   yes
+  zs_detrend  intensity     raw               +0.0647  0.006264     0.01593   yes
+  zs_detrend  intensity     |magnitude        +0.0484   0.00724     0.01041   yes (mean only)
+  zs_detrend  intensity     composite         +0.0599 0.0002029   0.0006714   yes
+  zs_detrend  intensity     text - random     +0.0172     0.216      0.1815   yes
+  zs_detrend  familiarity   raw               -0.0212    0.2423      0.2837   yes
+  zs_detrend  familiarity   |magnitude        -0.0354    0.1464      0.2121   yes (mean only)
+  zs_detrend  familiarity   composite         -0.0401    0.1491      0.1964   yes
+  zs_detrend  familiarity   text - random     -0.0048     0.701      0.6705   yes
+  zs_detrend  pleasantness  raw               -0.0066    0.6644      0.5226   yes
+  zs_detrend  pleasantness  |magnitude        -0.0012    0.8735       0.865   yes (mean only)
+  zs_detrend  pleasantness  composite         +0.0073    0.8915      0.9661   yes
+  zs_detrend  pleasantness  text - random     +0.0033    0.8996      0.7987   yes
+
+  every t-test result reproduces fqw2m_multitarget_exp2.json: True
+  opposite sides of .05: ['Int-B2|detrend|intensity|composite', 'Int-B2|zs|pleasantness|composite']
+
+[saved] rebuttal/r18_intb_wilcoxon.json
