@@ -1,0 +1,8 @@
+[Rebuttal r16: 733-phrase exact floor] Perf | 733 phrases | 10 participants | all 5! pairings per run
+
+  run 1: Hit@1 0.1533 over 150 held-out trials | exact floor over 120 pairings 0.1378 (range 0.0867-0.2000) | exact p 0.3167
+  run 2: Hit@1 0.1667 over 150 held-out trials | exact floor over 120 pairings 0.1900 (range 0.1133-0.3267) | exact p 0.6833
+
+  pooled over 300 held-out trials: Hit@1 0.1600   exact floor 0.1639
+
+[saved] rebuttal/r16_realtext_exact.json

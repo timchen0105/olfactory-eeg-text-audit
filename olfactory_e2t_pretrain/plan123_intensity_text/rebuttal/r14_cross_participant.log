@@ -1,0 +1,7 @@
+[Rebuttal r14: cross-participant] Int-A | 45 participants | 200 matched nulls | earlier (whole-series) detrending
+
+  within participant (reference)    rho = +0.0849   null = +0.0014
+  new participant                   rho = -0.0294   null = +0.0004   paired t p = 0.0671   Wilcoxon p = 0.0339   (45 participants, 15 above their own null)
+  new participant and new odorant   rho = -0.0525   null = -0.0011   paired t p = 0.0003   Wilcoxon p = 0.0004   (45 participants, 12 above their own null)
+
+[saved] rebuttal/r14_cross_participant.json

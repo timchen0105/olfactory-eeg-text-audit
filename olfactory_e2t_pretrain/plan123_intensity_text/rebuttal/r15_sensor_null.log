@@ -1,0 +1,41 @@
+[sensor] 16 raw BDF files
+  subj  1: n=128 trials, 64 scalp ch, feat 384
+  subj  2: n=121 trials, 64 scalp ch, feat 384
+  subj  3: n=109 trials, 64 scalp ch, feat 384
+  subj  4: n=133 trials, 64 scalp ch, feat 384
+  subj  5: n=115 trials, 64 scalp ch, feat 384
+  subj  6: n=126 trials, 64 scalp ch, feat 384
+  subj  7: n=114 trials, 64 scalp ch, feat 384
+  subj  9: n=120 trials, 64 scalp ch, feat 384
+  subj 11: n=118 trials, 64 scalp ch, feat 384
+  subj 13: n=124 trials, 64 scalp ch, feat 384
+  subj 14: n=130 trials, 64 scalp ch, feat 384
+  subj 15: n=126 trials, 64 scalp ch, feat 384
+  subj 16: n=123 trials, 64 scalp ch, feat 384
+  subj 17: n=119 trials, 64 scalp ch, feat 384
+  subj 18: n=116 trials, 64 scalp ch, feat 384
+  subj 19: n=126 trials, 64 scalp ch, feat 384
+
+[Rebuttal r15: sensor-space matched null] Int-A raw scalp EEG | 16 participants | zero-shot, clean air in training, earlier (whole-series) detrending | 200 matched nulls
+
+  participant  1: rho +0.4149   own null mean -0.0071
+  participant  2: rho +0.1114   own null mean -0.0003
+  participant  3: rho +0.1690   own null mean +0.0162
+  participant  4: rho +0.2921   own null mean +0.0201
+  participant  5: rho +0.3157   own null mean +0.0012
+  participant  6: rho +0.0573   own null mean +0.0057
+  participant  7: rho +0.0099   own null mean -0.0031
+  participant  9: rho +0.0401   own null mean -0.0096
+  participant 11: rho +0.1052   own null mean -0.0128
+  participant 13: rho -0.0318   own null mean -0.0033
+  participant 14: rho +0.1018   own null mean -0.0043
+  participant 15: rho +0.0692   own null mean -0.0029
+  participant 16: rho -0.1022   own null mean +0.0083
+  participant 17: rho +0.0265   own null mean -0.0000
+  participant 18: rho +0.1718   own null mean -0.0126
+  participant 19: rho -0.0238   own null mean -0.0105
+
+  rho = +0.1080   matched null = -0.0009   paired t p = 0.0062   Wilcoxon p = 0.0042   (16 participants, 13 above their own null)
+  for comparison: against 0, p = 0.0069; against the submitted version's null (one draw of the phrase-ladder read-out), p = 0.0191
+
+[saved] rebuttal/r15_sensor_null.json

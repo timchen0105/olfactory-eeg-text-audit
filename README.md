@@ -54,7 +54,7 @@ olfactory_e2t_pretrain/
         *.json  *.log                      their reference outputs
         README.md                          per-experiment notes written while the work was done
         rebuttal/                          analyses added after peer review, for the published version
-            r1_*.py ... r13_*.py           one script per analysis
+            r1_*.py ... r16_*.py           one script per analysis
             *.json  *.log                  their reference outputs and console transcripts
 ```
 
@@ -223,8 +223,8 @@ in-fold. A few ancillary comparisons still use the earlier convention, and the p
 | alternative estimators and losses | `t7hj2_model_loss_test.py` | `t7hj2_model_loss_test.log` |
 | within-participant alignment and the phrase ladder | `t7hj2_intensity_text.py` | `t7hj2_intensity_text_{cv,timeblock,detrend}.json` |
 | zero-shot to an unseen odorant | `t7hj2_plan2_loodor.py` | `t7hj2_plan2_loodor.json` |
-| sensor-space replication, *n* = 16 | `t7hj2_sensor_plan23.py` | console |
-| cross-participant generalization | `t7hj2_cross_subject.py` | `run_logs/cross_subject.log` |
+| sensor-space check on raw scalp EEG, *n* = 16 (Datasets): ρ = +0.108, *p* = .006 against a 200-draw matched null | `t7hj2_sensor_plan23.py` (loader and estimator); `rebuttal/r15_sensor_null.py` (matched null) | `rebuttal/r15_sensor_null.json`, `.log`. The submitted version's *p* = .019 was computed against one null draw of a different read-out and is superseded |
+| cross-participant transfer (Limitations): new participant ρ = −0.029, *p* = .067 (Wilcoxon *p* = .034); new participant and new odorant ρ = −0.053, *p* = 3 × 10⁻⁴, below its null | `t7hj2_cross_subject.py` (estimator); `rebuttal/r14_cross_participant.py` (200 matched nulls) | `rebuttal/r14_cross_participant.json`, `.log`. The submitted version's run with 20 nulls (`run_logs/cross_subject.log`, `t7hj2_cross_subject.json`, *p* = .047) is superseded |
 | a dimension is recoverable only if its variance is within-odorant (η²), "Only Intensity Survives on Both Datasets" | `rating_variance_decomposition.py`, `fqw2m_between_odorant.py` | matching `.json` |
 | power for the text-vs-random gap in the **submitted** version ("about 115 participants"): superseded, because this script does not print that figure; the published figure, about 155, comes from `rebuttal/r13_power.py` | `t7hj2_close_two_gaps.py` | `t7hj2_close_two_gaps.json`, `run_logs/close_two_gaps.log` |
 
@@ -247,7 +247,7 @@ the published numbers come from its in-fold rerun, `rebuttal/r4_noise_infold.py`
 | Claim | Script | Reference output |
 |---|---|---|
 | `Perf` EEG predicts acquisition position at ρ = `+0.773` | `perfume_confound_check.py` | `perfume_confound_check.log` |
-| the 733 genuine human free-text descriptions: Hit@1 `0.160` against a **measured** floor of `0.177` | `perfume_real_text_retrieval.py` | `perfume_real_text_retrieval.json` |
+| the 733 genuine human free-text descriptions: Hit@1 `0.160` against an **exact** shuffled-pairing floor of `0.164` (all 5! = 120 pairings per run; exact *p* = .32 and .68) and a random-embedding gallery at `0.157` | `perfume_real_text_retrieval.py` (estimator, random gallery); `rebuttal/r16_realtext_exact.py` (exact floor) | `perfume_real_text_retrieval.json`; `rebuttal/r16_realtext_exact.json`, `.log`. The floor of `0.177` in `perfume_real_text_retrieval.json`, estimated from 20 random pairings, is superseded |
 | physicochemical (RDKit) descriptor targets, and which of them are position-confounded | `perfume_molecular_targets.py` | `perfume_molecular_targets.json`, `perfume_molecular_desc.json` |
 | the eight panel scales, and the max-statistic family-wise test over correlated scales | `perfume_all_text_targets.py`, `perfume_arousal_adjudicate.py` | matching `.json` |
 | `Kato`: the valence-text alignment is an intensity / single-outlier artifact | `kato_plan1_valence.py`, `kato_plan1_diag.py`, `kato_detrend_intensity.py`, `kato_intensity_window_profile.py` | `kato_plan1_valence.json`, `kato_multitarget_averaging.json` |
@@ -282,6 +282,13 @@ platform. Matched nulls use 200 draws per cell in the main tables. At the 20 dra
 revisions, the null mean was itself noisy enough to move a borderline cell across *p* = .05 between
 identical reruns, which is one of the pitfalls the paper reports. `t7hj2_noise_multiseed.py` and
 `rebuttal/r4_noise_infold.py` rerun the noise battery across seeds for exactly this reason.
+
+Three analyses carried over from the submitted version had used fewer draws: the cross-participant
+test 20, the sensor-space check a single draw (of a different read-out), and the floor of the
+733-phrase test 20 random pairings. `rebuttal/r14_cross_participant.py`,
+`rebuttal/r15_sensor_null.py` and `rebuttal/r16_realtext_exact.py` rerun them with 200 draws or, for
+the 733-phrase floor, with all 120 possible pairings. The cross-participant *p* (paired *t*-test)
+moved from .047 to .067, across .05: the same pitfall, in the submitted version's own numbers.
 
 The two deep baselines seed PyTorch but do not force deterministic GPU kernels, so a rerun can
 differ from the shipped values in the last digits. `sentence_transformers` is used only for
