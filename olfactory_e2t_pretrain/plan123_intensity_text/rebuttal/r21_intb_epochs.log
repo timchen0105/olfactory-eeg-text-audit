@@ -1,0 +1,105 @@
+[Rebuttal r21: Int-B epochs and post-stimulus-only features] 200 matched nulls | in-fold detrending | 10 random codes
+
+1. Released epochs (every trial of every folder)
+  Int-B2: 20 folders, 2905 trials | start -1.199 to -1.199 s (median -1.199) | end 1.299 to 1.299 s (5/25/50/75/95th percentiles 1.30 / 1.30 / 1.30 / 1.30 / 1.30) | pre-stimulus share, median 0.480
+  Int-B1: 40 folders, 2362 trials | start -1.289 to -1.199 s (median -1.260) | end 3.723 to 15.500 s (5/25/50/75/95th percentiles 4.17 / 5.44 / 6.37 / 7.45 / 10.04) | pre-stimulus share, median 0.163
+
+2. zero-shot and in-fold reruns of fqw2m_multitarget.run_subject (intensity rows shown; every rating dimension is saved)
+
+== Int-B2 (exp_2), whole released epoch: 20 folders, 18 usable
+  regime      rating        column            rho        t p  Wilcoxon p   reproduces stored
+  cv          intensity     raw           +0.1164  3.383e-05   0.0001068   yes
+  cv          intensity     |magnitude    +0.0852  0.0002841   0.0005341   yes
+  cv          intensity     composite     +0.0615   0.003981    0.003365   yes
+  detrend     intensity     raw           +0.0725    0.01347     0.01387   yes
+  detrend     intensity     |magnitude    +0.0480    0.08252     0.05994   yes
+  detrend     intensity     composite     +0.0452    0.04632     0.08143   yes
+  zs          intensity     raw           +0.1191  6.793e-05   5.341e-05   yes
+  zs          intensity     |magnitude    +0.0883  0.0001322   0.0001068   yes
+  zs          intensity     composite     +0.0814  0.0002464   0.0001907   yes
+  zs_detrend  intensity     raw           +0.0647   0.006264     0.01593   yes
+  zs_detrend  intensity     |magnitude    +0.0484    0.00724     0.01041   yes
+  zs_detrend  intensity     composite     +0.0599  0.0002029   0.0006714   yes
+  every whole-epoch mean and t-test reproduces fqw2m_multitarget_exp2.json: True
+
+== Int-B2 (exp_2), 0 <= t < 1.3 s: 20 folders, 18 usable
+  regime      rating        column            rho        t p  Wilcoxon p
+  cv          intensity     raw           +0.1361  0.0003095   0.0001907
+  cv          intensity     |magnitude    +0.0717     0.0313     0.03849
+  cv          intensity     composite     +0.0538    0.09016      0.1415
+  detrend     intensity     raw           +0.0973    0.01446    0.008965
+  detrend     intensity     |magnitude    +0.0537    0.09867     0.08143
+  detrend     intensity     composite     +0.0229     0.3835      0.1964
+  zs          intensity     raw           +0.1179  0.0004588   0.0006714
+  zs          intensity     |magnitude    +0.0735    0.01499     0.00769
+  zs          intensity     composite     +0.0452     0.1531      0.2462
+  zs_detrend  intensity     raw           +0.0874  0.0009497    0.001289
+  zs_detrend  intensity     |magnitude    +0.0596   0.004603     0.01387
+  zs_detrend  intensity     composite     +0.0454     0.1139      0.1187
+
+== Int-B2 (exp_2), -1.2 <= t < 0 s: 20 folders, 18 usable
+  regime      rating        column            rho        t p  Wilcoxon p
+  cv          intensity     raw           +0.0803   0.005247      0.0056
+  cv          intensity     |magnitude    +0.0514    0.09045     0.09874
+  cv          intensity     composite     +0.0514    0.04096     0.07368
+  detrend     intensity     raw           +0.0321     0.2514      0.2645
+  detrend     intensity     |magnitude    +0.0149     0.6871       0.766
+  detrend     intensity     composite     +0.0110     0.7839      0.8317
+  zs          intensity     raw           +0.0881   0.003837      0.0056
+  zs          intensity     |magnitude    +0.0603    0.03488     0.05386
+  zs          intensity     composite     +0.0730   0.005462    0.008965
+  zs_detrend  intensity     raw           +0.0294     0.2406      0.2462
+  zs_detrend  intensity     |magnitude    +0.0196     0.4842      0.3927
+  zs_detrend  intensity     composite     +0.0310     0.3714      0.1964
+
+== Int-B1 (exp_1), whole released epoch: 40 folders, 38 usable
+  regime      rating        column            rho        t p  Wilcoxon p   reproduces stored
+  cv          intensity     raw           +0.1849  6.947e-06   4.545e-06   yes
+  cv          intensity     |magnitude    +0.1070   0.003349    0.002279   yes
+  cv          intensity     composite     +0.0361     0.2221      0.1892   yes
+  detrend     intensity     raw           +0.1171   0.002767    0.001101   yes
+  detrend     intensity     |magnitude    +0.0736    0.04311     0.02157   yes
+  detrend     intensity     composite     +0.0299     0.3673      0.2096   yes
+  zs          intensity     raw           +0.1349  0.0007435    0.000979   yes
+  zs          intensity     |magnitude    +0.0664    0.04135     0.04447   yes
+  zs          intensity     composite     +0.0473    0.08984     0.09865   yes
+  zs_detrend  intensity     raw           +0.0654    0.05231     0.03846   yes
+  zs_detrend  intensity     |magnitude    +0.0439     0.1425      0.1795   yes
+  zs_detrend  intensity     composite     +0.0519    0.08403      0.1444   yes
+  every whole-epoch mean and t-test reproduces fqw2m_multitarget_exp1.json: True
+
+== Int-B1 (exp_1), 0 <= t < 1.3 s: 40 folders, 38 usable
+  regime      rating        column            rho        t p  Wilcoxon p
+  cv          intensity     raw           +0.1241  0.0007703    0.000979
+  cv          intensity     |magnitude    +0.0700    0.02522      0.0344
+  cv          intensity     composite     +0.0520     0.0784     0.09566
+  detrend     intensity     raw           +0.0899    0.01182    0.009564
+  detrend     intensity     |magnitude    +0.0713    0.03819     0.02245
+  detrend     intensity     composite     +0.0516     0.1077     0.05305
+  zs          intensity     raw           +0.1119   0.001471    0.001833
+  zs          intensity     |magnitude    +0.0850   0.007557    0.007599
+  zs          intensity     composite     +0.0329     0.2627      0.3728
+  zs_detrend  intensity     raw           +0.0593    0.06589     0.03989
+  zs_detrend  intensity     |magnitude    +0.0310     0.2995      0.1992
+  zs_detrend  intensity     composite     +0.0249      0.468      0.3209
+
+3. Whole epoch against post-stimulus only
+
+  Int-B2, zs-detrend intensity, whole epoch against post-stimulus only (n = 18)
+    raw          whole +0.0647  post +0.0874  difference -0.0228  paired t p = 0.232  Wilcoxon p = 0.417  whole > post in 8/18
+    |magnitude   whole +0.0484  post +0.0596  difference -0.0113  paired t p = 0.575  Wilcoxon p = 0.468  whole > post in 7/18
+    composite    whole +0.0599  post +0.0454  difference +0.0145  paired t p = 0.681  Wilcoxon p = 0.640  whole > post in 10/18
+
+  Int-B1, zs-detrend intensity, whole epoch against post-stimulus only (n = 38)
+    raw          whole +0.0654  post +0.0593  difference +0.0062  paired t p = 0.883  Wilcoxon p = 0.920  whole > post in 19/38
+    |magnitude   whole +0.0439  post +0.0310  difference +0.0128  paired t p = 0.730  Wilcoxon p = 0.886  whole > post in 17/38
+    composite    whole +0.0519  post +0.0249  difference +0.0270  paired t p = 0.550  Wilcoxon p = 0.841  whole > post in 17/38
+
+4. Int-B1 epoch length against the ratings
+
+  Int-B1: 38 aligned participants, 2243 trials; epoch end median 6.40 s over these trials
+    intensity     epoch length vs rating: within participant +0.060 (t p = 0.0451); within odorant +0.033 (t p = 0.243, Wilcoxon p = 0.22)
+    familiarity   epoch length vs rating: within participant +0.038 (t p = 0.172); within odorant +0.013 (t p = 0.645, Wilcoxon p = 0.785)
+    pleasantness  epoch length vs rating: within participant +0.013 (t p = 0.544); within odorant -0.006 (t p = 0.764, Wilcoxon p = 0.667)
+
+[saved] rebuttal/r21_intb_epochs.json

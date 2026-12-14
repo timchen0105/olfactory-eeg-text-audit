@@ -57,7 +57,7 @@ olfactory_e2t_pretrain/
         *.json  *.log                      their reference outputs
         README.md                          per-experiment notes written while the work was done
         rebuttal/                          analyses added after peer review, for the published version
-            r1_*.py ... r20_*.py           one script per analysis
+            r1_*.py ... r21_*.py           one script per analysis
             *.json  *.log                  their reference outputs and console transcripts
 ```
 
@@ -161,6 +161,19 @@ environment; for example, `ALPHA=10 python r2_random_axis_infold.py` writes
 | **Table 3**, `Int-B1` and `Int-B2` rows (replication; pleasantness and familiarity) | `fqw2m_multitarget.py`; loader, per-trial rating recipe and alignment gate in `fqw2m_loader.py` | `fqw2m_multitarget_exp1.json`, `fqw2m_multitarget_exp2.json`; `run_logs/fqw2m_FINAL_exp{1,2}.log`, `run_logs/fqw2m_N200_exp{1,2}.log` |
 | `Int-B1` vs `Int-B2` spread and tests, pooled `Int-B`, null-corrected bootstrap CIs (the abstract's [0.030, 0.096]) | `rebuttal/r8_participants.py` | `rebuttal/r8_participants.json`, `.log` |
 | **Figure 2**, every participant | `paper_figures/make_figures_7pp.py` | reads `rebuttal/r8_participants.json`, plus the per-participant null spreads in `rebuttal/r11_conc_stratified.json` (`Int-A`) and `rebuttal/r12_intb_null_spread.json` (`Int-B`) |
+| the released `Int-B` epochs (Method, "Features"); the replication on post-stimulus samples only, 0–1.3 s: `Int-B2` raw ρ = 0.087 and composite 0.045 (*p* = .11; against the whole epoch, paired *p* = .68), `Int-B1` composite 0.025 (*p* = .47) (Results; Limitations) | `rebuttal/r21_intb_epochs.py`; the window option of `fqw2m_loader.py` (below) | `rebuttal/r21_intb_epochs.json`, `.log` |
+
+**Epochs and windows in `Int-B`.** The two experiments were released with different epochs.
+`Int-B2` runs from −1.2 to +1.3 s on every trial, so about half of each epoch is pre-stimulus;
+`Int-B1` runs from about −1.3 s to a trial-dependent end (median 6.4 s, 3.7 to 15.5 s), which may
+include the rating period. The paper's features average over the whole released epoch, which is
+the default. `fqw2m_loader.py` also takes a window, `WIN_LO <= t < WIN_HI` in seconds, applied to
+each trial's own time axis; `POSTONLY=1` is shorthand for `t >= 0`. Before 2026-12-14, `POSTONLY`
+applied the first trial's time axis to every trial. In `Int-B2`, where every trial has the same
+axis, that gave the right samples (`run_logs/fqw2m_postonly.log` and `fqw2m_postonly2.log`, with
+20 null draws, have the same post-stimulus means as r21). In `Int-B1` it dropped every
+participant but one, so `run_logs/fqw2m_exp1_postonly.log` is void. `r21` also checks that its
+whole-epoch runs reproduce `fqw2m_multitarget_exp{1,2}.json` exactly.
 
 ### Confound controls ("Concentration, Sniffing, and Timing", Table 4)
 
@@ -172,6 +185,7 @@ environment; for example, `ALPHA=10 python r2_random_axis_infold.py` writes
 | sniff covariates; the sniff area is zero on 85% of trials | `rebuttal/r5_sniff.py` | `rebuttal/r5_sniff.json`, `.log` |
 | every covariate of the source study plus the pleasantness rating (the abstract's ρ = 0.046) | `rebuttal/r5b_valence.py` | `rebuttal/r5b_valence.json`, `.log` |
 | rating-prompt timing: features restricted to the odor-on window | `rebuttal/r6_window.py` | `rebuttal/r6_window.json`, `.log` |
+| the same control in `Int-B`: post-stimulus samples only (Limitations) | `rebuttal/r21_intb_epochs.py` | `rebuttal/r21_intb_epochs.json`, `.log` |
 
 ### Where the effect lives ("Gamma Carries the Effect, with a Personal Sign")
 
@@ -229,17 +243,21 @@ all do.
 | Table 3, `Int-B1` and `Int-B2` rows (rerun with 200 matched nulls) | `rebuttal/r18_intb_wilcoxon.py` | `rebuttal/r18_intb_wilcoxon.json`, `.log` |
 | trial averaging: text beats random codes in 2 of 18 cells under either test | `rebuttal/r19_averaging_wilcoxon.py` | `rebuttal/r19_averaging_wilcoxon.json`, `.log` |
 | Table 5; the band, ROI and sign analyses; the time-resolution features; the middle rungs; the timing windows against the ordinary matched null; the high-versus-low concentration difference. All from the shipped per-participant values (no refitting) | `rebuttal/r20_wilcoxon_from_saved.py` | `rebuttal/r20_wilcoxon_from_saved.json`, `.log` |
+| the `Int-B` replication on post-stimulus samples only, and its paired comparison with the whole epoch (Results). These values are new, so there is no stored value to reproduce; the script's whole-epoch reruns reproduce `fqw2m_multitarget_exp{1,2}.json` exactly | `rebuttal/r21_intb_epochs.py` | `rebuttal/r21_intb_epochs.json`, `.log` |
 
 Among the reported results, the two tests fall on opposite sides of .05 in two places, and the
 paper prints both values there: the odor-on window, with and without concentration partialled
 (Table 4), and a new participant in the cross-participant test (Limitations); see
-`rebuttal/r6_window.py` and `rebuttal/r14_cross_participant.py`. They also differ in six
+`rebuttal/r6_window.py` and `rebuttal/r14_cross_participant.py`. They also differ in eleven
 comparisons that the paper does not report:
 
 * three `Int-B` cells whose *p* the paper does not give (r18): one raw-column value of Table 3,
   which carries no significance mark, and two cells that Table 3 does not print;
 * one unseen-paraphrase cell of the averaging analysis (r19);
-* the two bulb-ROI-versus-full-model contrasts (r20).
+* the two bulb-ROI-versus-full-model contrasts (r20);
+* five cells of the windowed `Int-B` reruns (r21), none of which the paper prints: `Int-B1`
+  post-stimulus raw ρ in `zs-detrend` (*t* .066, Wilcoxon .040), `Int-B2` post-stimulus
+  familiarity raw ρ in `zs`, and three `Int-B2` pre-stimulus cells.
 
 At the stricter star levels the two tests differ more often, which is why the paper's statement is
 about .05. Among the reported results, the Wilcoxon *p* would take one star off two Table 3

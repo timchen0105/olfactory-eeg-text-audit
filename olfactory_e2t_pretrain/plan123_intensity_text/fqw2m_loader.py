@@ -72,7 +72,8 @@ def crack_behavior(path):
 
 
 def load_source(path):
-    """source_data_ROI -> trials list of (n_ch, n_time), trialinfo (n_tr, 3), fs."""
+    """source_data_ROI -> trials list of (n_ch, n_time), trialinfo (n_tr, 3), fs, and a list with
+    every trial's own time axis in seconds (exp_2 trials share one axis; exp_1 trials do not)."""
     with h5py.File(path, 'r') as f:
         g = f['source_data_ROI']
         ti = np.array(g['trialinfo'])
@@ -82,10 +83,22 @@ def load_source(path):
         for ref in np.asarray(g['trial']).ravel():
             a = np.array(f[ref])
             trials.append(a.T if a.shape[0] > a.shape[1] else a)   # -> (ch, time)
-        tref = np.asarray(g['time']).ravel()[0]
-        tvec = np.array(f[tref]).ravel()
-    fs = float(round(1.0 / np.median(np.diff(tvec))))
-    return trials, ti, fs, tvec
+        tvecs = [np.array(f[r]).ravel() for r in np.asarray(g['time']).ravel()]
+    fs = float(round(1.0 / np.median(np.diff(tvecs[0]))))
+    return trials, ti, fs, tvecs
+
+
+def feature_window():
+    """The time window for the band-power features, from the environment, or None for the whole
+    released epoch (the default, and what the paper's tables use).
+      WIN_LO / WIN_HI (seconds): keep samples with WIN_LO <= t < WIN_HI; either may be omitted.
+      POSTONLY=1: shorthand for t >= 0, kept for the older runs that used it."""
+    lo, hi = os.environ.get('WIN_LO', ''), os.environ.get('WIN_HI', '')
+    if lo or hi:
+        return float(lo or '-inf'), float(hi or 'inf')
+    if os.environ.get('POSTONLY', '0') == '1':
+        return 0.0, float('inf')
+    return None
 
 
 def feats_bp(trials, fs):
@@ -114,15 +127,32 @@ def load_subject(subdir):
     b = crack_behavior(os.path.join(subdir, 'behavior.mat'))
     if 'code' not in b:
         raise RuntimeError(f'{subdir}: behaviour table has no `code` column — cannot verify alignment')
-    trials, ti, fs, tvec = load_source(os.path.join(subdir, 'source_data.mat'))
-    # fqw2m epochs run -1.2..+1.3 s, so 48% of every sample is PRE-stimulus baseline and the
-    # original feature Welch-averaged over all of it. POSTONLY=1 restricts the periodogram to
-    # t >= 0 so the feature cannot be carried by anticipation or by pre-onset drift.
-    if os.environ.get('POSTONLY', '0') == '1':
-        ip = np.where(tvec >= 0)[0]
-        F = feats_bp([x[:, ip] for x in trials], fs)
-    else:
+    trials, ti, fs, tvecs = load_source(os.path.join(subdir, 'source_data.mat'))
+    # The released epochs differ between the two experiments (read from each trial's own axis;
+    # rebuttal/r21_intb_epochs.py prints them):
+    #   exp_2 (Int-B2): -1.2 to +1.3 s on every trial, so 48% of each epoch is pre-stimulus;
+    #   exp_1 (Int-B1): from about -1.3 s to a trial-dependent end (median 6.4 s, 3.7 to 15.5 s).
+    # By default the feature is Welch-averaged over the whole released epoch, as in the paper.
+    # A window (see feature_window) cuts every trial by its OWN time axis. Until 2026-12-14 the
+    # POSTONLY branch applied the first trial's axis to every trial, which only works when all
+    # trials share one axis: it was correct for exp_2, but on exp_1 it dropped every participant
+    # but one, so run_logs/fqw2m_exp1_postonly.log is void.
+    win = feature_window()
+    if win is None:
         F = feats_bp(trials, fs)
+    else:
+        lo, hi = win
+        need = int(0.9 * (hi - lo) * fs) if np.isfinite(hi - lo) else 256
+        cut = []
+        for x, t in zip(trials, tvecs):
+            if t.size != x.shape[1]:
+                raise RuntimeError(f'{subdir}: time axis has {t.size} samples, trial has {x.shape[1]}')
+            ip = np.where((t >= lo) & (t < hi))[0]
+            if ip.size < need:
+                raise RuntimeError(f'{subdir}: window {lo}..{hi} s keeps {ip.size} samples of a trial '
+                                   f'spanning {t[0]:.3f}..{t[-1]:.3f} s (need {need})')
+            cut.append(x[:, ip])
+        F = feats_bp(cut, fs)
     raw_code = np.asarray(b['code'], float)
     best = None
     for enc_name, enc in (('identity', raw_code), ('bitwise', 2.0 ** (raw_code - 1))):
@@ -141,6 +171,8 @@ def load_subject(subdir):
                            f'— do not use this subject')
     c, enc, enc_name, m, idx = best
     F, ti, idx = F[m], ti[m], idx[m]
+    t_start = np.array([t[0] for t in tvecs])[m]         # each kept trial's epoch start and end (s)
+    t_end = np.array([t[-1] for t in tvecs])[m]
     codes = sorted(np.unique(enc))
     cmap = {v: i for i, v in enumerate(codes)}
     return dict(F=F, fs=fs, acq=ti[:, c].astype(float),
@@ -148,7 +180,8 @@ def load_subject(subdir):
                 intensity=np.asarray(b['intensity'], float)[idx],
                 familiarity=np.asarray(b['familiarity'], float)[idx],
                 pleasantness=np.asarray(b['pleasantness'], float)[idx],
-                n_odor=len(codes), code_encoding=enc_name, index_col=c)
+                n_odor=len(codes), code_encoding=enc_name, index_col=c,
+                t_start=t_start, t_end=t_end)
 
 
 def list_subjects(exp=2):
