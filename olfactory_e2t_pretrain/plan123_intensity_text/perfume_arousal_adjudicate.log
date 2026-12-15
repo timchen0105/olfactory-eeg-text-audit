@@ -1,0 +1,49 @@
+[perfume AROUSAL adjudication] 10 subjects | 8 scales | 20000 max-stat permutations
+
+============================================================================================
+  1. HOW CORRELATED ARE THE 8 SCALES?  (Bonferroni/8 is only valid if they are independent)
+============================================================================================
+                  pleasan  AROUSAL  intensi  happy_m  compani  livelin  natural  purchas
+pleasantness        +1.00    -0.03    -0.60    +0.91    +0.72    -0.40    +0.67    +0.93
+AROUSAL             -0.03    +1.00    +0.50    +0.25    +0.12    +0.60    -0.02    -0.11
+intensity           -0.60    +0.50    +1.00    -0.36    -0.19    +0.64    -0.71    -0.52
+happy_memory        +0.91    +0.25    -0.36    +1.00    +0.83    -0.27    +0.59    +0.88
+companionship       +0.72    +0.12    -0.19    +0.83    +1.00    -0.21    +0.42    +0.69
+liveliness          -0.40    +0.60    +0.64    -0.27    -0.21    +1.00    -0.58    -0.55
+naturalness         +0.67    -0.02    -0.71    +0.59    +0.42    -0.58    +1.00    +0.54
+purchase_intent     +0.93    -0.11    -0.52    +0.88    +0.69    -0.55    +0.54    +1.00
+
+  mean |r| off-diagonal = 0.495
+  effective independent tests (Li & Ji) = 5.00  of 8
+  ⇒ correct family-wise threshold ≈ 0.05/5.00 = 0.0100  (not 0.05/8 = 0.0063)
+
+============================================================================================
+  2. WITHIN-RUN rho for every scale, with the MAX-STATISTIC family-wise p
+============================================================================================
+scale               within-run rho  uncorrected p   MAX-STAT p     verdict
+pleasantness                -0.255         0.9367       1.0000            
+AROUSAL                     +0.235         0.0414       0.1707       trend
+intensity                   +0.010         0.4490       0.9236            
+happy_memory                -0.220         0.9922       1.0000            
+companionship               -0.185         0.8375       1.0000            
+liveliness                  -0.056         0.6038       0.9925            
+naturalness                 -0.305         1.0000       1.0000            
+purchase_intent             -0.260         0.9189       1.0000            
+
+============================================================================================
+  3. IS AROUSAL JUST MAGNITUDE/INTENSITY UNDER ANOTHER NAME?
+============================================================================================
+  rating-level Spearman(arousal, intensity) across the 10 scents = +0.498
+  arousal within-run rho                = +0.235
+  arousal | intensity  (partial)        = +0.014
+
+============================================================================================
+  VERDICT
+============================================================================================
+  arousal: rho=+0.235, uncorrected p=0.0414, MAX-STAT family-wise p=0.1707
+  ⇒ does NOT survive the correlation-aware family-wise correction either, so the
+    dismissal stands on better grounds than Bonferroni — but state the correct reason.
+  Then read line 3: if the partial collapses, arousal is perfume's version of the
+  project-wide RESPONSE-MAGNITUDE finding rather than an independent affective axis.
+
+[saved] perfume_arousal_adjudicate.json

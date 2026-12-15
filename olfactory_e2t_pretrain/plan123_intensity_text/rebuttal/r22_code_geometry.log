@@ -1,0 +1,31 @@
+[r22: Table 5 target geometry] 7-phrase ladder vs 20 random 7-point codes (seeds 1000..1019), construction of r2_random_axis_infold.py
+
+  phrase ladder: adjacent cosine +0.789; rungs on its own end-to-end axis: -0.54 -0.05 +0.16 +0.26 +0.01 +0.39 +0.54
+
+  code      seed  adjacent cos   end e0   end e6  max |middle|
+  rand00    1000        +0.035   -0.711   +0.711         0.062
+  rand01    1001        -0.007   -0.695   +0.695         0.084
+  rand02    1002        +0.034   -0.731   +0.731         0.109
+  rand03    1003        -0.017   -0.704   +0.704         0.091
+  rand04    1004        +0.011   -0.672   +0.672         0.106
+  rand05    1005        +0.011   -0.732   +0.732         0.096
+  rand06    1006        +0.022   -0.686   +0.686         0.049
+  rand07    1007        +0.016   -0.727   +0.727         0.069
+  rand08    1008        +0.003   -0.711   +0.711         0.082
+  rand09    1009        +0.016   -0.725   +0.725         0.046
+  rand10    1010        +0.005   -0.680   +0.680         0.056
+  rand11    1011        -0.012   -0.706   +0.706         0.037
+  rand12    1012        +0.007   -0.740   +0.740         0.088
+  rand13    1013        -0.021   -0.740   +0.740         0.098
+  rand14    1014        -0.017   -0.723   +0.723         0.044
+  rand15    1015        -0.002   -0.720   +0.720         0.144
+  rand16    1016        -0.018   -0.701   +0.701         0.037
+  rand17    1017        +0.022   -0.690   +0.690         0.078
+  rand18    1018        +0.019   -0.711   +0.711         0.110
+  rand19    1019        +0.008   -0.679   +0.679         0.062
+
+  random codes, adjacent cosine: mean over the 20 codes +0.006 (range -0.021 to +0.035); the first code (rand00) alone +0.035
+  random codes, ends on their own axis: mean e0 -0.709, mean e6 +0.709 (e0 from -0.740 to -0.672, e6 from +0.672 to +0.740)
+  random codes, middle rungs on their own axis: every |projection| <= 0.144
+
+[saved] rebuttal/r22_code_geometry.json

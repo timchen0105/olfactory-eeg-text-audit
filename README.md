@@ -57,7 +57,7 @@ olfactory_e2t_pretrain/
         *.json  *.log                      their reference outputs
         README.md                          per-experiment notes written while the work was done
         rebuttal/                          analyses added after peer review, for the published version
-            r1_*.py ... r21_*.py           one script per analysis
+            r1_*.py ... r23_*.py           one script per analysis
             *.json  *.log                  their reference outputs and console transcripts
 ```
 
@@ -202,6 +202,7 @@ each band and each ROI alone, each ROI pair, and the full model with each band o
 | Claim | Script | Reference output |
 |---|---|---|
 | text ladder vs 20 random codes vs integer scale, in-fold; CIs of the text-minus-random gap | `rebuttal/r2_random_axis_infold.py` | `rebuttal/r2_random_axis_infold.json`, `.log` |
+| the geometry in the Table 5 caption: adjacent cosine 0.789 for the phrase ladder and 0.006 for the random codes (the mean over the 20 codes); on its own end-to-end axis, a random code's ends sit at ±0.71 (mean 0.709) and every middle rung within ±0.15 (at most 0.144). No EEG is used | `rebuttal/r22_code_geometry.py` | `rebuttal/r22_code_geometry.json`, `.log`. `run_logs/randaxis_persub.log` prints a random adjacent cosine of `+0.035`: that is the first random code alone (`rand00`, seed 1000), not the mean over the 20 codes |
 | the same verdict at every α from 10 to 10⁴ (Method, Implementation) | `rebuttal/r2_random_axis_infold.py` with `ALPHA` set | `rebuttal/r2_random_axis_infold_alpha{10,1000,10000}.json`, `rebuttal/r2_alpha_sweep.log` |
 | the middle five rungs, with both endpoint rungs removed | `rebuttal/r7_rungs.py` | `rebuttal/r7_rungs.json`, `.log` |
 | about 155 participants to detect a benefit of 0.012 (also Limitations) | `rebuttal/r13_power.py` | `rebuttal/r13_power.json`, `.log` |
@@ -294,7 +295,7 @@ each one.
 | within-participant alignment and the phrase ladder | `t7hj2_intensity_text.py` | `t7hj2_intensity_text_{cv,timeblock,detrend}.json` |
 | zero-shot to an unseen odorant | `t7hj2_plan2_loodor.py` | `t7hj2_plan2_loodor.json` |
 | sensor-space check on raw scalp EEG, *n* = 16 (Datasets): ρ = +0.108, *p* = .006 against a 200-draw matched null | `t7hj2_sensor_plan23.py` (loader and estimator); `rebuttal/r15_sensor_null.py` (matched null) | `rebuttal/r15_sensor_null.json`, `.log`. The submitted version's *p* = .019 was computed against one null draw of a different read-out and is superseded |
-| cross-participant transfer (Limitations): new participant ρ = −0.029, *p* = .067 (Wilcoxon *p* = .034); new participant and new odorant ρ = −0.053, *p* = 3 × 10⁻⁴, below its null | `t7hj2_cross_subject.py` (estimator); `rebuttal/r14_cross_participant.py` (200 matched nulls) | `rebuttal/r14_cross_participant.json`, `.log`. The submitted version's run with 20 nulls (`run_logs/cross_subject.log`, `t7hj2_cross_subject.json`, *p* = .047) is superseded |
+| cross-participant transfer (Limitations): new participant ρ = −0.029, *p* = .067 (Wilcoxon *p* = .034); new participant and new odorant ρ = −0.052, *p* = 3 × 10⁻⁴, below its null | `t7hj2_cross_subject.py` (estimator); `rebuttal/r14_cross_participant.py` (200 matched nulls) | `rebuttal/r14_cross_participant.json`, `.log`. The submitted version's run with 20 nulls (`run_logs/cross_subject.log`, `t7hj2_cross_subject.json`, *p* = .047) is superseded |
 | the submitted version's variance decomposition ("Only Intensity Survives on Both Datasets"): a dimension is recoverable only if its variance is within-odorant (η²). The published version drops it; its paragraph "Only intensity replicates." reports the specificity rows of Table 3 instead | `rating_variance_decomposition.py`, `fqw2m_between_odorant.py` | matching `.json` |
 | power for the text-vs-random gap in the **submitted** version ("about 115 participants"): superseded, because this script does not print that figure; the published figure, about 155, comes from `rebuttal/r13_power.py` | `t7hj2_close_two_gaps.py` | `t7hj2_close_two_gaps.json`, `run_logs/close_two_gaps.log` |
 
@@ -306,7 +307,7 @@ each one.
 | mean absolute error rewards timidity (constant-predictor and rank-calibrated baselines) | `t7hj2_metric_and_spacing.py` | `t7hj2_metric_and_spacing.json`; `run_logs/mae_rerun.log` |
 | partialling out a model is not a separability test | `t7hj2_pleasantness_specificity.py`, `t7hj2_is_it_just_total_power.py` | matching `.json`; `run_logs/spec_withnull.log` |
 | pseudo-trial averaging cannot be attributed | `t7hj2_averaging_curve.py`, `t7hj2_averaging_is_it_real.py`, `t7hj2_multitarget_averaging.py` | matching `.json` |
-| permutation floors and correlated families: a *k*-rung permutation null floors *p* at 1/*k*!; a max-statistic test over correlated scales | `t7hj2_scrambled_order_dose.py`; `perfume_arousal_adjudicate.py` | `t7hj2_scrambled_order_dose.json`, `run_logs/scrambled_fixed.log`; matching `.json` |
+| permutation floors and correlated families: a *k*-rung permutation null floors *p* at 1/*k*!; the eight panel scales have a mean absolute correlation of 0.495 (0.50 in the paper) and an effective test count of 5.0 (Li and Ji 2005), so a max-statistic test replaces Bonferroni | `t7hj2_scrambled_order_dose.py`; `perfume_arousal_adjudicate.py` | `t7hj2_scrambled_order_dose.json`, `run_logs/scrambled_fixed.log`; `perfume_arousal_adjudicate.json`, `perfume_arousal_adjudicate.log` |
 
 The submitted version's noise-input battery, which detrended before the split, is
 `t7hj2_noise_input_control.py` and `t7hj2_noise_multiseed.py` (`run_logs/noise_multiseed.log`);
@@ -316,10 +317,11 @@ the published numbers come from its in-fold rerun, `rebuttal/r4_noise_infold.py`
 
 | Claim | Script | Reference output |
 |---|---|---|
+| odor identity: within-participant decoding of the delivered odorant. No dataset is above its matched null at *p* < .05; `Kato` is borderline (see **Odor identity** below this table) | `rebuttal/r23_identity.py` | `rebuttal/r23_identity.json`, `.log` |
 | `Perf` EEG predicts acquisition position at ρ = `+0.773` | `perfume_confound_check.py` | `perfume_confound_check.log` |
 | the 733 genuine human free-text descriptions: Hit@1 `0.160` against an **exact** shuffled-pairing floor of `0.164` (all 5! = 120 pairings per run; exact *p* = .32 and .68) and a random-embedding gallery at `0.157` | `perfume_real_text_retrieval.py` (estimator, random gallery); `rebuttal/r16_realtext_exact.py` (exact floor) | `perfume_real_text_retrieval.json`; `rebuttal/r16_realtext_exact.json`, `.log`. The floor of `0.177` in `perfume_real_text_retrieval.json`, estimated from 20 random pairings, is superseded |
 | physicochemical (RDKit) descriptor targets, and which of them are position-confounded | `perfume_molecular_targets.py` | `perfume_molecular_targets.json`, `perfume_molecular_desc.json` |
-| the eight panel scales, and the max-statistic family-wise test over correlated scales | `perfume_all_text_targets.py`, `perfume_arousal_adjudicate.py` | matching `.json` |
+| the eight panel scales, and the max-statistic family-wise test over correlated scales (arousal ρ = +0.235, uncorrected *p* = .041, family-wise *p* = .17) | `perfume_all_text_targets.py`, `perfume_arousal_adjudicate.py` | matching `.json`; `perfume_arousal_adjudicate.log` (added 2026-12-15; the rerun reproduces the shipped `.json` byte for byte) |
 | `Kato`: the 44 odor-quality descriptors (see the note below this table) | `kato_multitarget_averaging.py` | `kato_multitarget_averaging.json`, key `QUALITY` |
 | `Kato`: the valence-text alignment is an intensity / single-outlier artifact, and no per-odorant rating clears Bonferroni correction once the outlier odorant, Cyc, is dropped (supporting analyses, not reported in the paper) | `kato_plan1_valence.py`, `kato_plan1_diag.py`, `kato_detrend_intensity.py`, `kato_intensity_window_profile.py`, `kato_multitarget_averaging.py` | `kato_plan1_valence.json`, `kato_multitarget_averaging.json` |
 | unseen paraphrases, hubness/Sinkhorn correction, contrastive objective | `t7hj2_unseen_paraphrase.py`, `t7hj2_hubness_and_contrastive.py`, `t7hj2_sinkhorn_verify.py`, `t7hj2_sinkhorn_verify2.py` | matching `.json` |
@@ -338,6 +340,25 @@ shipped script will not match this file bit for bit. The `RETRIEVAL` entries use
 leave-one-odorant-out response matrix with a zero diagonal, so the held-out odorant's own
 description gets no weight in its prediction and Hit@1 sits below chance (0.000–0.010 against about
 0.1); this is the defect for which the paper withdraws its `Perf` lexicon null.
+
+**Odor identity (`rebuttal/r23_identity.py`).** The paper's statement that odor identity does not
+align rests on exploratory runs from July 2026 (`Int-B2` six-way 0.165 against chance 0.167;
+`Kato` ten-way 0.10) whose scripts were not kept. `r23`, written after publication, re-implements
+the test with the paper's features and controls: within each participant, the delivered odorant is
+decoded by ridge (α = 100) with 5-fold stratified cross-validation, standardization and in-fold
+detrending, against 200 matched nulls that permute the labels and refit. Every odorant is seen in
+training, so this is more lenient than alignment to unseen odorants. Balanced accuracy minus the
+participant's own null mean, detrended in-fold: `Int-A` (3 odorants) +0.011 (*p* = .21), `Int-B2`
+(6) −0.014 (*p* = .13), `Int-B1` (4) +0.018 (*p* = .16), and `Kato` (10, on the ERP-amplitude
+features of the `Kato` analyses) +0.015, a balanced accuracy of 0.114 against a null of 0.100
+(bootstrap 95% CI [+0.002, +0.029]; paired *t* *p* = .050, Wilcoxon *p* = .079). `Kato` is
+therefore borderline, in the direction of the above-chance scalp decoding that Kato et al. (2022)
+report with time-resolved ERPs, and no dataset survives correction for the four tested. Without
+detrending, `Int-B2` falls *below* its null (−0.023, *p* = .003). Its sequences almost never
+repeat an odorant on adjacent trials (0.018 against 0.168 under random order), which is consistent
+with slow drift making a trial's temporal neighbours in the training folds mostly other odorants;
+in-fold detrending removes most of the deficit. Because `r23` is a re-implementation, its numbers
+differ from the July runs.
 
 ### Figures
 

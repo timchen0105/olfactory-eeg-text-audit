@@ -1,0 +1,21 @@
+[r23: odor identity] within-participant classification, ridge alpha=100, 5-fold stratified CV, 200 matched nulls (labels permuted, full refit)
+
+  dataset    n   k  trials   regime  bal. acc.    null  chance         corrected (95% CI)       p (t / W)   above
+  Int-A     45   3     107       cv      0.348   0.336   0.333    +0.012 [-0.006, +0.029]   0.200 / 0.292   26/45
+  Int-A     45   3     107  detrend      0.343   0.332   0.333    +0.011 [-0.006, +0.028]   0.208 / 0.143   27/45
+  Int-B2    18   6     138       cv      0.141   0.164   0.167    -0.023 [-0.037, -0.011]   0.003 / 0.006    4/18
+  Int-B2    18   6     138  detrend      0.151   0.164   0.167    -0.014 [-0.030, +0.002]   0.127 / 0.119    5/18
+  Int-B1    38   4      59       cv      0.246   0.244   0.250    +0.002 [-0.023, +0.027]   0.896 / 0.977   17/38
+  Int-B1    38   4      59  detrend      0.263   0.245   0.250    +0.018 [-0.007, +0.043]   0.164 / 0.189   23/38
+  Kato      22  10     293       cv      0.112   0.100   0.100    +0.013 [+0.000, +0.027]   0.087 / 0.113   15/22
+  Kato      22  10     293  detrend      0.114   0.100   0.100    +0.015 [+0.002, +0.029]   0.050 / 0.079   14/22
+
+  adjacent trials that repeat an odorant (acquisition order), mean over participants:
+    Int-A   0.327   (random order would give 0.334)
+    Int-B2  0.018   (random order would give 0.168)
+    Int-B1  0.225   (random order would give 0.257)
+    Kato    0.004   (random order would give 0.100)
+
+  trials = median per participant; corrected = balanced accuracy minus the participant's own null mean; above = participants above their own null mean
+
+[saved] rebuttal/r23_identity.json
